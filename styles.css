@@ -344,6 +344,8 @@ details p{color:var(--text-2)}
 .tool-result textarea{width:100%;min-height:7.5rem;background:var(--bg);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;padding:.7rem .85rem;font:inherit}
 .tool-result ul{margin:.4rem 0 0;padding-left:1.2rem}
 .note{color:var(--muted);font-size:.92rem}
+pre.tool-result{overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:pre}
+pre.tool-result code{font-size:.88rem;line-height:1.45}
 @media (max-width:760px){
   .actions .btn{width:100%}
   .page-head h1{font-size:clamp(1.9rem,1.3rem + 3vw,2.6rem)}

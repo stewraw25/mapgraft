@@ -191,12 +191,18 @@ def main():
         "/bing-places-for-trades/",
         "/gbp-category-picker/",
         "/gbp-post-drafts/",
+        "/apple-business-connect-for-trades/",
+        "/duplicate-google-business-listings/",
+        "/gbp-suspension-and-reinstatement/",
+        "/local-business-schema-for-trades/",
     ]:
         if href not in hub:
             errors.append(f"local-seo-guides missing {href}")
     home = (ROOT / "index.html").read_text()
     if "/gbp-category-picker/" not in home or "/bing-places-for-trades/" not in home:
         errors.append("index.html missing new guide or tool links")
+    if "/apple-business-connect-for-trades/" not in home or "/gbp-suspension-and-reinstatement/" not in home:
+        errors.append("index.html missing Apple or suspension guide links")
     health = (ROOT / "gbp-health-check/index.html").read_text()
     if "/google-business-profile-categories-for-trades/" not in health:
         errors.append("gbp-health-check category link not updated")
@@ -225,6 +231,10 @@ def main():
         "/bing-places-for-trades/",
         "/gbp-category-picker/",
         "/gbp-post-drafts/",
+        "/apple-business-connect-for-trades/",
+        "/duplicate-google-business-listings/",
+        "/gbp-suspension-and-reinstatement/",
+        "/local-business-schema-for-trades/",
         "/contact.html",
         "/local-seo-for-electricians/",
         "/local-seo-for-roofers/",
@@ -234,7 +244,15 @@ def main():
     llms = (ROOT / "llms.txt").read_text()
     if "gbp-health-check" not in llms or "Jobber" not in llms:
         errors.append("llms.txt missing new guides or Jobber contact")
-    for slug in ["gbp-category-picker", "bing-places-for-trades", "local-citations-for-trades"]:
+    for slug in [
+        "gbp-category-picker",
+        "bing-places-for-trades",
+        "local-citations-for-trades",
+        "apple-business-connect-for-trades",
+        "duplicate-google-business-listings",
+        "gbp-suspension-and-reinstatement",
+        "local-business-schema-for-trades",
+    ]:
         if slug not in llms:
             errors.append(f"llms.txt missing {slug}")
     robots = (ROOT / "robots.txt").read_text()
@@ -262,6 +280,10 @@ def main():
         "bing-places-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "gbp-category-picker/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
         "gbp-post-drafts/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
+        "apple-business-connect-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "duplicate-google-business-listings/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "gbp-suspension-and-reinstatement/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "local-business-schema-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
     }
     for rel, types in required_schema.items():
         text = (ROOT / rel).read_text()
