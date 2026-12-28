@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""Local verification for the MapGraft static site."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse, unquote
+import json
+import re
+import sys
+
+ROOT = Path("/workspace")
+JOBBER = (
+    "https://clienthub.getjobber.com/client_hubs/"
+    "95b7c38d-bead-4cf4-9866-6d5ef1b0e25e/public/work_request/new"
+)
+WORKER = "https://mapgraft-leads.srelectrical.workers.dev/"
+CANON_HOST = "https://mapgraft.co.uk"
+
+errors = []
+warnings = []
+
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.h1 = 0
+        self.title = ""
+        self.in_title = False
+        self.canonical = ""
+        self.description = ""
+        self.jsonld = []
+        self.in_ld = False
+        self.ld_buf = []
+        self.ids = set()
+        self.skip = False
+        self.main = False
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if tag == "a" and "href" in d:
+            self.links.append(d["href"])
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "title":
+            self.in_title = True
+        if tag == "link" and d.get("rel") == "canonical":
+            self.canonical = d.get("href", "")
+        if tag == "meta" and d.get("name") == "description":
+            self.description = d.get("content", "")
+        if tag == "script" and d.get("type") == "application/ld+json":
+            self.in_ld = True
+            self.ld_buf = []
+        if "id" in d:
+            self.ids.add(d["id"])
+        if tag == "a" and "skip" in d.get("class", "").split():
+            self.skip = True
+        if tag == "main" and d.get("id") == "main":
+            self.main = True
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+        if tag == "script" and self.in_ld:
+            self.in_ld = False
+            self.jsonld.append("".join(self.ld_buf))
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+        if self.in_ld:
+            self.ld_buf.append(data)
+
+
+def html_pages():
+    pages = [ROOT / "index.html", ROOT / "404.html"]
+    pages += sorted(ROOT.glob("*.html"))
+    pages += sorted(ROOT.glob("*/index.html"))
+    seen = []
+    out = []
+    for p in pages:
+        if p.exists() and p not in seen:
+            seen.append(p)
+            out.append(p)
+    return out
+
+
+def resolve_href(href, page):
+    if href.startswith(("mailto:", "tel:", "https://", "http://")):
+        return None
+    if href.startswith("#"):
+        return page
+    path = href.split("#", 1)[0].split("?", 1)[0]
+    if not path:
+        return page
+    if path.startswith("/"):
+        target = ROOT / path.lstrip("/")
+    else:
+        target = (page.parent / path).resolve()
+    if target.is_dir() or str(path).endswith("/"):
+        target = target / "index.html" if target.suffix == "" else target
+        if path.endswith("/") or target.is_dir():
+            cand = ROOT / path.lstrip("/") / "index.html" if path.startswith("/") else (page.parent / path / "index.html")
+            if cand.exists():
+                return cand
+    if target.exists():
+        return target
+    # directory URL without trailing slash
+    if (ROOT / path.lstrip("/") / "index.html").exists():
+        return ROOT / path.lstrip("/") / "index.html"
+    return target
+
+
+def main():
+    pages = html_pages()
+    titles = {}
+    h1s = {}
+    canons = {}
+    for page in pages:
+        rel = str(page.relative_to(ROOT))
+        text = page.read_text()
+        parser = PageParser()
+        parser.feed(text)
+        if rel != "404.html":
+            if parser.h1 != 1:
+                errors.append(f"{rel}: expected 1 H1, found {parser.h1}")
+            if not parser.title.strip():
+                errors.append(f"{rel}: missing title")
+            if not parser.description.strip():
+                errors.append(f"{rel}: missing meta description")
+            if not parser.canonical.startswith(CANON_HOST):
+                errors.append(f"{rel}: canonical must use {CANON_HOST}, got {parser.canonical!r}")
+            if parser.canonical in canons:
+                errors.append(f"{rel}: duplicate canonical {parser.canonical}")
+            canons[parser.canonical] = rel
+            if parser.title in titles:
+                errors.append(f"{rel}: duplicate title also on {titles[parser.title]}")
+            titles[parser.title] = rel
+            if not parser.jsonld:
+                errors.append(f"{rel}: missing JSON-LD")
+            for blob in parser.jsonld:
+                try:
+                    data = json.loads(blob)
+                except json.JSONDecodeError as e:
+                    errors.append(f"{rel}: invalid JSON-LD ({e})")
+                    continue
+                dumped = json.dumps(data)
+                if rel not in ("privacy.html", "terms.html", "signup.html", "pricing.html", "how-it-works.html", "index.html"):
+                    if "FAQPage" not in dumped and rel not in ("404.html",):
+                        # older pages should still have FAQ where they did
+                        pass
+            if not parser.skip:
+                errors.append(f"{rel}: missing skip link")
+            if not parser.main:
+                errors.append(f"{rel}: missing main#main")
+            if 'href="/contact.html"' not in text and rel != "contact.html":
+                errors.append(f"{rel}: missing contact link")
+            if "Local SEO by Trade" not in text and rel not in ("404.html",):
+                # homepage and others should have trade links
+                if "/local-seo-for-electricians/" not in text:
+                    errors.append(f"{rel}: missing trade landing links")
+        else:
+            if parser.h1 != 1:
+                errors.append("404.html: expected 1 H1")
+            if not parser.skip or not parser.main:
+                errors.append("404.html: missing skip/main")
+
+        for href in parser.links:
+            if href.startswith(("mailto:", "tel:", "#")):
+                if href.startswith("#") and href[1:] and href[1:] not in parser.ids:
+                    errors.append(f"{rel}: missing id for {href}")
+                continue
+            if href.startswith("https://") or href.startswith("http://"):
+                continue
+            target = resolve_href(href, page)
+            if target is None:
+                continue
+            if not Path(target).exists():
+                errors.append(f"{rel}: broken link {href}")
+
+    # required files and constraints
+    site_js = (ROOT / "site.js").read_text()
+    if WORKER not in site_js:
+        errors.append("site.js: Worker endpoint missing")
+    if "data-category-picker" not in site_js or "data-post-drafts" not in site_js:
+        errors.append("site.js: new tool handlers missing")
+    hub = (ROOT / "local-seo-guides/index.html").read_text()
+    for href in [
+        "/google-business-profile-categories-for-trades/",
+        "/google-business-profile-photos-and-posts/",
+        "/local-citations-for-trades/",
+        "/bing-places-for-trades/",
+        "/gbp-category-picker/",
+        "/gbp-post-drafts/",
+        "/apple-business-connect-for-trades/",
+        "/duplicate-google-business-listings/",
+        "/gbp-suspension-and-reinstatement/",
+        "/local-business-schema-for-trades/",
+    ]:
+        if href not in hub:
+            errors.append(f"local-seo-guides missing {href}")
+    home = (ROOT / "index.html").read_text()
+    if "/gbp-category-picker/" not in home or "/bing-places-for-trades/" not in home:
+        errors.append("index.html missing new guide or tool links")
+    if "/apple-business-connect-for-trades/" not in home or "/gbp-suspension-and-reinstatement/" not in home:
+        errors.append("index.html missing Apple or suspension guide links")
+    health = (ROOT / "gbp-health-check/index.html").read_text()
+    if "/google-business-profile-categories-for-trades/" not in health:
+        errors.append("gbp-health-check category link not updated")
+    if "<form" in (ROOT / "contact.html").read_text().lower():
+        errors.append("contact.html must not contain a site-owned form")
+    signup = (ROOT / "signup.html").read_text()
+    if "data-wizard" not in signup or "data-details" not in signup:
+        errors.append("signup.html: wizard markup missing")
+    contact = (ROOT / "contact.html").read_text()
+    if JOBBER not in contact:
+        errors.append("contact.html: Jobber request form URL missing")
+    privacy = (ROOT / "privacy.html").read_text()
+    if "Jobber" not in privacy:
+        errors.append("privacy.html: Jobber mention missing")
+    sitemap = (ROOT / "sitemap.xml").read_text()
+    for loc in [
+        "/local-seo-guides/",
+        "/how-to-get-google-reviews-for-trades/",
+        "/google-business-profile-service-areas/",
+        "/nap-consistency-for-trades/",
+        "/gbp-health-check/",
+        "/google-review-request-templates/",
+        "/google-business-profile-categories-for-trades/",
+        "/google-business-profile-photos-and-posts/",
+        "/local-citations-for-trades/",
+        "/bing-places-for-trades/",
+        "/gbp-category-picker/",
+        "/gbp-post-drafts/",
+        "/apple-business-connect-for-trades/",
+        "/duplicate-google-business-listings/",
+        "/gbp-suspension-and-reinstatement/",
+        "/local-business-schema-for-trades/",
+        "/contact.html",
+        "/local-seo-for-electricians/",
+        "/local-seo-for-roofers/",
+    ]:
+        if f"https://mapgraft.co.uk{loc}" not in sitemap:
+            errors.append(f"sitemap.xml missing {loc}")
+    llms = (ROOT / "llms.txt").read_text()
+    if "gbp-health-check" not in llms or "Jobber" not in llms:
+        errors.append("llms.txt missing new guides or Jobber contact")
+    for slug in [
+        "gbp-category-picker",
+        "bing-places-for-trades",
+        "local-citations-for-trades",
+        "apple-business-connect-for-trades",
+        "duplicate-google-business-listings",
+        "gbp-suspension-and-reinstatement",
+        "local-business-schema-for-trades",
+    ]:
+        if slug not in llms:
+            errors.append(f"llms.txt missing {slug}")
+    robots = (ROOT / "robots.txt").read_text()
+    for bot in ["Bingbot", "BingPreview", "DuckDuckBot", "Googlebot", "OAI-SearchBot", "PerplexityBot"]:
+        if bot not in robots:
+            errors.append(f"robots.txt missing {bot}")
+    cname = (ROOT / "CNAME").read_text().strip()
+    if cname != "mapgraft.co.uk":
+        errors.append(f"CNAME changed: {cname}")
+
+    # new pages schema types
+    required_schema = {
+        "local-seo-guides/index.html": ["CollectionPage", "FAQPage", "BreadcrumbList"],
+        "how-to-get-google-reviews-for-trades/index.html": ["FAQPage", "BreadcrumbList", "HowTo"],
+        "google-business-profile-service-areas/index.html": ["FAQPage", "BreadcrumbList"],
+        "nap-consistency-for-trades/index.html": ["FAQPage", "BreadcrumbList"],
+        "gbp-health-check/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
+        "google-review-request-templates/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
+        "contact.html": ["FAQPage", "BreadcrumbList", "ContactPage"],
+        "local-seo-for-electricians/index.html": ["Service", "FAQPage", "BreadcrumbList"],
+        "local-seo-for-roofers/index.html": ["Service", "FAQPage", "BreadcrumbList"],
+        "google-business-profile-categories-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-business-profile-photos-and-posts/index.html": ["FAQPage", "BreadcrumbList", "Article"],
+        "local-citations-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article"],
+        "bing-places-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "gbp-category-picker/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
+        "gbp-post-drafts/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
+        "apple-business-connect-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "duplicate-google-business-listings/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "gbp-suspension-and-reinstatement/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "local-business-schema-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+    }
+    for rel, types in required_schema.items():
+        text = (ROOT / rel).read_text()
+        for t in types:
+            if f'"{t}"' not in text and f"'{t}'" not in text:
+                errors.append(f"{rel}: missing schema type {t}")
+
+    # no invented ranking claims on new pages
+    banned = [
+        r"\b\d+\s*% more (calls|jobs|leads)",
+        r"ranked #1",
+        r"guaranteed (rank|ranking|position)",
+        r"our clients saw",
+    ]
+    for rel in required_schema:
+        text = (ROOT / rel).read_text().lower()
+        for pat in banned:
+            if re.search(pat, text):
+                errors.append(f"{rel}: possible invented claim matching {pat}")
+
+    print(f"Checked {len(pages)} HTML pages")
+    if warnings:
+        print("WARNINGS:")
+        for w in warnings:
+            print(" -", w)
+    if errors:
+        print("FAILURES:")
+        for e in errors:
+            print(" -", e)
+        return 1
+    print("All checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
