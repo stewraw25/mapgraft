@@ -12,6 +12,15 @@ Website: https://mapgraft.co.uk/
 - [Google Maps ranking service](https://mapgraft.co.uk/google-maps-ranking-service/): how the Google Map Pack works (relevance, distance, prominence) and what MapGraft works on.
 - [Checkatrade alternatives](https://mapgraft.co.uk/checkatrade-alternatives/): directories and lead sites (Checkatrade, MyBuilder, Bark) compared with your own Google Business Profile.
 - [Why is my business not showing on Google Maps?](https://mapgraft.co.uk/why-is-my-business-not-showing-on-google-maps/): a 10-point troubleshooting checklist for UK tradespeople.
+- [Google Business Profile optimisation UK](https://mapgraft.co.uk/google-business-profile-optimisation-uk/): what Google Business Profile optimisation involves for UK trades, with a 10-point checklist.
+- [Local SEO for tradesmen](https://mapgraft.co.uk/local-seo-for-tradesmen/): local SEO for UK trades, starting with the Google Map Pack (relevance, distance, prominence).
+- [How to get more work as a tradesman](https://mapgraft.co.uk/how-to-get-more-work-as-a-tradesman/): practical steps for UK tradesmen to get more local work without paying per lead.
+
+## By trade
+
+- [Electricians](https://mapgraft.co.uk/electricians/): Google Business Profile and Map Pack management for UK electricians, covering EICRs, rewires, consumer units and emergency callouts.
+- [Plumbers & heating engineers](https://mapgraft.co.uk/plumbers/): Google Business Profile and Map Pack management for UK plumbers and heating engineers, covering boiler installs, servicing, leaks and Gas Safe services.
+- [Security installers](https://mapgraft.co.uk/security-installers/): Google Business Profile and Map Pack management for UK CCTV, intruder alarm and access control installers.
 - [Pricing](https://mapgraft.co.uk/pricing.html): Standard £49, Pro £89, Multi-Van / Multi-Area £149 a month, plan comparison, and UK cost comparison for Google Business Profile management.
 - [How it works](https://mapgraft.co.uk/how-it-works.html): set-up, monthly routine, review handling and the optional missed-call text-back add-on.
 - [Sign up](https://mapgraft.co.uk/signup.html): 3-step sign-up and Google Business Profile manager invite steps.

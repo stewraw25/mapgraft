@@ -1,4 +1,4 @@
-/* MapGraft: mobile menu, 3-step sign-up (prefilled email to hello@mapgraft.co.uk plus copy-summary fallback), billing toggle, ROI calculator, preview tabs, hero video. */
+/* MapGraft: mobile menu, 3-step sign-up (instant send to the MapGraft leads Worker, with prefilled email to hello@mapgraft.co.uk plus copy-summary fallback), billing toggle, ROI calculator, preview tabs, hero video. */
 (function(){
   var btn=document.querySelector('.menu-btn'), nav=document.getElementById('site-nav');
   if(btn&&nav){
@@ -10,8 +10,11 @@
   }
 
 
-  /* Sign-up delivery: POST to FormSubmit (delivers to hello@mapgraft.co.uk). The email + copy fallback is always shown,
-     so a lead is never silently dropped if the form service fails. */
+  /* Sign-up delivery: POST to the MapGraft leads Worker (stores the lead and returns {ok:true}).
+     On success the visitor sees an instant on-page confirmation and the email/copy fallback is hidden.
+     If the request fails, times out or is rejected, the mailto:hello@mapgraft.co.uk + Copy details fallback stays visible,
+     so a lead is never silently dropped. */
+  var LEADS_ENDPOINT='https://mapgraft-leads.srelectrical.workers.dev/';
   function enquiryData(w){
     var plan=(w.querySelector('input[type=radio]:checked')||{}).value||'';
     var addon=w.querySelector('input[type=checkbox][name=signup-addon]');
@@ -37,12 +40,33 @@
       });
     }
   }
+  function showFallback(w,show){ var f=w.querySelector('[data-send-fallback]'); if(f) f.hidden=!show; }
   function sendEnquiry(w){
     var d=enquiryData(w);
     prepareFallback(w,d);
-    /* Static hosting: the enquiry reaches MapGraft when the visitor sends the prefilled email.
-       The email button and copy button are always shown, so a lead is never silently dropped. */
-    setStatus(w,'<strong>One last step: send your details to MapGraft.</strong> Tap "Email my details to MapGraft" below. Your email app opens with everything filled in, addressed to hello@mapgraft.co.uk. Your sign-up reaches us once you press send.');
+    showFallback(w,true);
+    var fbText=w.querySelector('[data-send-fallback] p');
+    if(fbText) fbText.innerHTML='<strong>Send your details by email:</strong> it opens your email app with everything filled in, addressed to <a href="mailto:hello@mapgraft.co.uk">hello@mapgraft.co.uk</a>.';
+    setStatus(w,'<strong>Sending your details…</strong>');
+    var failed=function(){
+      showFallback(w,true);
+      setStatus(w,'<strong>One last step: send your details to MapGraft.</strong> Tap "Email my details to MapGraft" below. Your email app opens with everything filled in, addressed to hello@mapgraft.co.uk. Your sign-up reaches us once you press send.');
+    };
+    if(!window.fetch){ failed(); return; }
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=setTimeout(function(){ if(ctrl) ctrl.abort(); },12000);
+    var payload={plan:d.plan, addon:d.addon, business:d.business, town:d.town, email:d.email, honey:d.honey, page:location.pathname};
+    if(/[?&]mgtest=1(&|$)/.test(location.search)) payload.test=true;
+    fetch(LEADS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; },function(){ return {ok:false}; }); })
+      .then(function(res){
+        clearTimeout(timer);
+        if(res.ok && res.j && res.j.ok===true){
+          showFallback(w,false);
+          setStatus(w,'<strong>Thanks, your sign-up has been sent to MapGraft.</strong> We\'ll reply by email to confirm. You don\'t need to send anything else. Next, follow the Google invite steps below, but only add us as a Manager once we\'ve confirmed your sign-up.');
+        } else { failed(); }
+      })
+      .catch(function(){ clearTimeout(timer); failed(); });
   }
   /* Sign-up wizard */
   var planMap={standard:'Standard £49/mo',pro:'Pro £89/mo',multi:'Multi-Van / Multi-Area £149/mo',
