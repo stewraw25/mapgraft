@@ -30,9 +30,22 @@ Website: https://mapgraft.co.uk/
 - [Local SEO for Roofers](https://mapgraft.co.uk/local-seo-for-roofers/): Local SEO and Google Map Pack guide for UK roofers and roofing contractors, with a GBP checklist for roof repairs, re-roofs and storm damage work.
 - [Local SEO for Builders](https://mapgraft.co.uk/local-seo-for-builders/): Local SEO and Google Map Pack guide for UK builders and building contractors, with a GBP checklist for extensions, renovations and new builds.
 - [Local SEO for EV & Solar Installers](https://mapgraft.co.uk/local-seo-for-ev-solar-installers/): Local SEO and Google Map Pack guide for UK EV charger and solar panel installers, with a GBP checklist, OZEV and MCS accreditation advice, and seasonal content ideas.
+
+## Guides and tools
+
+- [Local SEO guides and tools](https://mapgraft.co.uk/local-seo-guides/): hub for practical UK trade local SEO guides, the GBP health check and review request templates.
+- [How to get Google reviews for trades](https://mapgraft.co.uk/how-to-get-google-reviews-for-trades/): when to ask for an honest Google review, what Google does not allow, example wording and how to reply.
+- [Google Business Profile service areas](https://mapgraft.co.uk/google-business-profile-service-areas/): service-area businesses versus shopfronts, hiding a home address, and listing towns a trade actually covers.
+- [NAP consistency for trades](https://mapgraft.co.uk/nap-consistency-for-trades/): keep business name, address and phone matching on Google, the website and directories.
+- [GBP health check](https://mapgraft.co.uk/gbp-health-check/): free browser checklist for Google Business Profile basics. Not a ranking score. Answers stay in the browser.
+- [Google review request templates](https://mapgraft.co.uk/google-review-request-templates/): draft labelled example SMS, WhatsApp and email review requests from trade, town and job.
+
+## Site pages
+
 - [Pricing](https://mapgraft.co.uk/pricing.html): Standard £49, Pro £89, Multi-Van / Multi-Area £149 a month, plan comparison, and UK cost comparison for Google Business Profile management.
 - [How it works](https://mapgraft.co.uk/how-it-works.html): set-up, monthly routine, review handling and the optional missed-call text-back add-on.
-- [Sign up](https://mapgraft.co.uk/signup.html): 3-step sign-up and Google Business Profile manager invite steps.
+- [Sign up](https://mapgraft.co.uk/signup.html): 3-step sign-up and Google Business Profile manager invite steps. Sign-up details go to the MapGraft leads service.
+- [Contact](https://mapgraft.co.uk/contact.html): general enquiries use the Jobber request form or email hello@mapgraft.co.uk. Plan sign-up stays on the sign-up page.
 - [Terms of service](https://mapgraft.co.uk/terms.html): approval rules, access, cancellation and the money-back guarantee.
 - [Privacy notice](https://mapgraft.co.uk/privacy.html): what information is collected and how it is used.
 
@@ -42,3 +55,5 @@ Website: https://mapgraft.co.uk/
 - Is there an alternative to Checkatrade, Bark or MyBuilder that doesn't charge per lead? MapGraft looks after your own Google Business Profile for one monthly fee from £49, not a fee for each lead.
 - How much does it cost to have someone manage my Google Business Profile in the UK? MapGraft costs £49, £89 or £149 a month.
 - Can someone manage my Google Business Profile without taking ownership of it? Yes. You stay the owner and add MapGraft as a Manager.
+- How do I contact MapGraft? Use the contact page Jobber request form or email hello@mapgraft.co.uk. Plan sign-up uses the MapGraft sign-up form.
+- Does MapGraft invent reviews or rankings? No. Guides use labelled example scenarios. MapGraft does not guarantee rankings, calls or jobs.

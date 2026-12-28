@@ -23,3 +23,5 @@ User-agent: Applebot
 Allow: /
 
 Sitemap: https://mapgraft.co.uk/sitemap.xml
+
+# AI and search crawlers can use https://mapgraft.co.uk/llms.txt for a plain summary of the site.

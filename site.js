@@ -1,5 +1,7 @@
 /* MapGraft: mobile menu, 3-step sign-up (instant send to the MapGraft leads Worker, with prefilled email to hello@mapgraft.co.uk plus copy-summary fallback), billing toggle, ROI calculator, preview tabs, hero video. */
 (function(){
+  var main=document.getElementById('main');
+  if(main&&!main.hasAttribute('tabindex')) main.setAttribute('tabindex','-1');
   var btn=document.querySelector('.menu-btn'), nav=document.getElementById('site-nav');
   if(btn&&nav){
     btn.addEventListener('click',function(){
@@ -7,6 +9,15 @@
       btn.setAttribute('aria-expanded',open?'true':'false');
     });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();} });
+    document.addEventListener('click',function(e){
+      if(!nav.classList.contains('open')) return;
+      if(nav.contains(e.target)||btn.contains(e.target)) return;
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
+    });
   }
 
 
@@ -201,4 +212,74 @@
       var pr=vid.play&&vid.play(); if(pr&&pr.catch) pr.catch(function(){});
     }
   }
+
+  /* GBP health check: local ticks only, not a ranking score */
+  document.querySelectorAll('[data-health-check]').forEach(function(box){
+    var form=box.querySelector('[data-health-form]');
+    var out=box.querySelector('[data-health-result]');
+    if(!form||!out) return;
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var rows=Array.prototype.slice.call(form.querySelectorAll('.check-row'));
+      var done=[], gaps=[];
+      rows.forEach(function(row){
+        var input=row.querySelector('input[type=checkbox]');
+        var title=(row.querySelector('strong')||{}).textContent||'';
+        var link=row.querySelector('a');
+        var item=title+(link?' — <a href="'+link.getAttribute('href')+'">'+link.textContent+'</a>':'');
+        if(input&&input.checked) done.push(title); else gaps.push(item);
+      });
+      var html='<p><strong>'+done.length+' of '+rows.length+' basics ticked.</strong> This count is not a ranking score.</p>';
+      if(gaps.length){
+        html+='<h3>Gaps to look at</h3><ul>'+gaps.map(function(g){return '<li>'+g+'</li>';}).join('')+'</ul>';
+      }else{
+        html+='<p>Every listed basic is ticked. Keep the profile accurate and reply to new reviews as they arrive.</p>';
+      }
+      html+='<p class="note">Answers stay in this browser. MapGraft does not receive them.</p>';
+      out.innerHTML=html;
+      out.hidden=false;
+      out.focus&&out.setAttribute('tabindex','-1');
+      out.focus();
+    });
+    form.addEventListener('reset',function(){ out.hidden=true; out.innerHTML=''; });
+  });
+
+  /* Review request templates: example wording only */
+  document.querySelectorAll('[data-review-templates]').forEach(function(box){
+    var form=box.querySelector('[data-review-form]');
+    var out=box.querySelector('[data-review-result]');
+    if(!form||!out) return;
+    function val(name){ var i=form.querySelector('[name='+name+']'); return i?i.value.trim():''; }
+    function copyBtn(id){ return '<button class="btn btn-ghost btn-sm" type="button" data-copy-target="'+id+'">Copy</button>'; }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var trade=val('trade'), town=val('town'), job=val('job'), customer=val('customer');
+      if(!trade||!town||!job){
+        out.hidden=false;
+        out.innerHTML='<p>Add your trade, town and the job to draft the example messages.</p>';
+        return;
+      }
+      var hello=customer?('Hi '+customer+', '):'Hi, ';
+      var article=/^[aeiou]/i.test(trade)?'an ':'a ';
+      var sms='[Example] '+hello+'thanks again for having us out for the '+job+' in '+town+'. If you have a minute, an honest Google review helps other local customers find '+article+trade+': [your review link]. No problem if you would rather not.';
+      var wa=sms;
+      var email='[Example] Subject: Thanks for the '+job+'\n\n'+hello+'thanks for choosing us for the '+job+' in '+town+'. If you are happy to share an honest review on Google, here is the link: [your review link]. It helps other people nearby see recent work. Thanks either way.';
+      out.innerHTML='<p class="note">These are example templates, not messages from real customers. Replace [your review link] with the link from Google Business Profile. Do not offer a reward for a review.</p>'+
+        '<h3>Example SMS</h3><textarea id="rt-sms" readonly>'+sms+'</textarea>'+copyBtn('rt-sms')+
+        '<h3>Example WhatsApp</h3><textarea id="rt-wa" readonly>'+wa+'</textarea>'+copyBtn('rt-wa')+
+        '<h3>Example email</h3><textarea id="rt-email" readonly>'+email+'</textarea>'+copyBtn('rt-email')+
+        '<p data-copy-status class="note" aria-live="polite"></p>';
+      out.hidden=false;
+      out.querySelectorAll('[data-copy-target]').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var t=document.getElementById(btn.getAttribute('data-copy-target'));
+          var st=out.querySelector('[data-copy-status]');
+          var text=t?t.value:'';
+          var ok=function(){ btn.textContent='Copied'; if(st) st.textContent='Copied. Paste it into your message and add the review link.'; };
+          var fail=function(){ if(st) st.textContent=text; };
+          if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok,fail); } else { fail(); }
+        });
+      });
+    });
+  });
 })();
