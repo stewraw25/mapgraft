@@ -181,6 +181,27 @@ def main():
     site_js = (ROOT / "site.js").read_text()
     if WORKER not in site_js:
         errors.append("site.js: Worker endpoint missing")
+    if "data-category-picker" not in site_js or "data-post-drafts" not in site_js:
+        errors.append("site.js: new tool handlers missing")
+    hub = (ROOT / "local-seo-guides/index.html").read_text()
+    for href in [
+        "/google-business-profile-categories-for-trades/",
+        "/google-business-profile-photos-and-posts/",
+        "/local-citations-for-trades/",
+        "/bing-places-for-trades/",
+        "/gbp-category-picker/",
+        "/gbp-post-drafts/",
+    ]:
+        if href not in hub:
+            errors.append(f"local-seo-guides missing {href}")
+    home = (ROOT / "index.html").read_text()
+    if "/gbp-category-picker/" not in home or "/bing-places-for-trades/" not in home:
+        errors.append("index.html missing new guide or tool links")
+    health = (ROOT / "gbp-health-check/index.html").read_text()
+    if "/google-business-profile-categories-for-trades/" not in health:
+        errors.append("gbp-health-check category link not updated")
+    if "<form" in (ROOT / "contact.html").read_text().lower():
+        errors.append("contact.html must not contain a site-owned form")
     signup = (ROOT / "signup.html").read_text()
     if "data-wizard" not in signup or "data-details" not in signup:
         errors.append("signup.html: wizard markup missing")
@@ -198,6 +219,12 @@ def main():
         "/nap-consistency-for-trades/",
         "/gbp-health-check/",
         "/google-review-request-templates/",
+        "/google-business-profile-categories-for-trades/",
+        "/google-business-profile-photos-and-posts/",
+        "/local-citations-for-trades/",
+        "/bing-places-for-trades/",
+        "/gbp-category-picker/",
+        "/gbp-post-drafts/",
         "/contact.html",
         "/local-seo-for-electricians/",
         "/local-seo-for-roofers/",
@@ -207,8 +234,11 @@ def main():
     llms = (ROOT / "llms.txt").read_text()
     if "gbp-health-check" not in llms or "Jobber" not in llms:
         errors.append("llms.txt missing new guides or Jobber contact")
+    for slug in ["gbp-category-picker", "bing-places-for-trades", "local-citations-for-trades"]:
+        if slug not in llms:
+            errors.append(f"llms.txt missing {slug}")
     robots = (ROOT / "robots.txt").read_text()
-    for bot in ["Bingbot", "Googlebot", "OAI-SearchBot", "PerplexityBot"]:
+    for bot in ["Bingbot", "BingPreview", "DuckDuckBot", "Googlebot", "OAI-SearchBot", "PerplexityBot"]:
         if bot not in robots:
             errors.append(f"robots.txt missing {bot}")
     cname = (ROOT / "CNAME").read_text().strip()
@@ -226,6 +256,12 @@ def main():
         "contact.html": ["FAQPage", "BreadcrumbList", "ContactPage"],
         "local-seo-for-electricians/index.html": ["Service", "FAQPage", "BreadcrumbList"],
         "local-seo-for-roofers/index.html": ["Service", "FAQPage", "BreadcrumbList"],
+        "google-business-profile-categories-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-business-profile-photos-and-posts/index.html": ["FAQPage", "BreadcrumbList", "Article"],
+        "local-citations-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article"],
+        "bing-places-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "gbp-category-picker/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
+        "gbp-post-drafts/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
     }
     for rel, types in required_schema.items():
         text = (ROOT / rel).read_text()

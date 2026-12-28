@@ -7,6 +7,12 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: BingPreview
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -25,3 +31,5 @@ Allow: /
 Sitemap: https://mapgraft.co.uk/sitemap.xml
 
 # AI and search crawlers can use https://mapgraft.co.uk/llms.txt for a plain summary of the site.
+# Bingbot and BingPreview cover Bing search and link previews. DuckDuckBot covers DuckDuckGo.
+# Allowing a crawler does not guarantee indexing, rankings or AI mentions.

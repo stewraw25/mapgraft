@@ -282,4 +282,106 @@
       });
     });
   });
+
+  function copyFrom(out, btn, id, okMsg){
+    btn.addEventListener('click',function(){
+      var t=document.getElementById(id);
+      var st=out.querySelector('[data-copy-status]');
+      var text=t?t.value:'';
+      var ok=function(){ btn.textContent='Copied'; if(st) st.textContent=okMsg; };
+      var fail=function(){ if(st) st.textContent=text; };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok,fail); } else { fail(); }
+    });
+  }
+
+  /* Category picker: suggestions only, confirm live names in Google */
+  var CATEGORY_MAP={
+    electrician:{primary:'Electrician',secondary:[]},
+    plumber:{primary:'Plumber',secondary:[]},
+    heating:{primary:'Heating contractor',secondary:['Plumber']},
+    roofer:{primary:'Roofing contractor',secondary:[]},
+    builder:{primary:'General contractor',secondary:['Construction company']},
+    security:{primary:'Security system installer',secondary:['Security service']},
+    ev:{primary:'Electric vehicle charging station contractor',secondary:['Electrician']},
+    solar:{primary:'Solar energy contractor',secondary:[]}
+  };
+  var EXTRA_MAP={
+    ev:'Electric vehicle charging station contractor',
+    solar:'Solar energy contractor',
+    alarms:'Security system installer',
+    boilers:'Heating contractor',
+    bathrooms:'Bathroom fitter',
+    extensions:'General contractor'
+  };
+  document.querySelectorAll('[data-category-picker]').forEach(function(form){
+    var out=document.querySelector('[data-category-result]');
+    if(!out) return;
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var trade=(form.querySelector('[name=trade]')||{}).value||'';
+      if(!trade||!CATEGORY_MAP[trade]){
+        out.hidden=false;
+        out.innerHTML='<p>Choose a main trade to see suggested categories.</p>';
+        out.focus();
+        return;
+      }
+      var extras=Array.prototype.slice.call(form.querySelectorAll('[name=extra]:checked')).map(function(i){return i.value;});
+      var primary=CATEGORY_MAP[trade].primary;
+      var secondary=CATEGORY_MAP[trade].secondary.slice();
+      extras.forEach(function(key){
+        var label=EXTRA_MAP[key];
+        if(label&&label!==primary&&secondary.indexOf(label)===-1) secondary.push(label);
+      });
+      var html='<p class="note">These are starting suggestions, not official Google category IDs. Confirm the current names in Google Business Profile. Only keep a secondary category for work you actually do.</p>';
+      html+='<h3>Suggested primary category</h3><p><strong>'+primary+'</strong></p>';
+      if(secondary.length){
+        html+='<h3>Possible secondary categories</h3><ul>'+secondary.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';
+      }else{
+        html+='<p>No extra secondary categories suggested. Add one only if you regularly do related work.</p>';
+      }
+      html+='<p><a href="/google-business-profile-categories-for-trades/">Read the categories guide</a></p>';
+      out.innerHTML=html;
+      out.hidden=false;
+      out.focus();
+    });
+    form.addEventListener('reset',function(){ out.hidden=true; out.innerHTML=''; });
+  });
+
+  /* Post drafts: labelled examples only */
+  document.querySelectorAll('[data-post-drafts]').forEach(function(form){
+    var out=document.querySelector('[data-post-result]');
+    if(!out) return;
+    function val(name){ var i=form.querySelector('[name='+name+']'); return i?i.value.trim():''; }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var trade=val('trade'), town=val('town'), topic=val('topic'), job=val('job');
+      if(!trade||!town||!topic){
+        out.hidden=false;
+        out.innerHTML='<p>Add your trade, town and a topic to draft an example post.</p>';
+        out.focus();
+        return;
+      }
+      var article=/^[aeiou]/i.test(trade)?'an ':'a ';
+      var detail=job||('the work '+article+trade+' is usually booked for');
+      var body;
+      if(topic==='seasonal'){
+        body='[Example] Seasonal work is picking up for '+trade+' jobs around '+town+'. If you need '+detail+', message through this profile with the job and your town.';
+      }else if(topic==='job'){
+        body='[Example] We are taking bookings for '+detail+' in '+town+' and nearby. Send a short description of the job through this profile and we will tell you the next step.';
+      }else if(topic==='hours'){
+        body='[Example] Booking update for '+town+': we are answering '+trade+' enquiries during the hours shown on this profile. If you need '+detail+', message with the job details.';
+      }else{
+        body='[Example] We cover '+town+' and nearby for '+trade+' work, including '+detail+'. Message through this profile with the job and your town.';
+      }
+      out.innerHTML='<p class="note">This is an example draft, not a post from a real job. Edit it so every detail is true before you publish. Do not invent reviews, offers or rankings.</p>'+
+        '<h3>Example post</h3><textarea id="pd-post" readonly>'+body+'</textarea>'+
+        '<button class="btn btn-ghost btn-sm" type="button" data-copy-post>Copy</button>'+
+        '<p data-copy-status class="note" aria-live="polite"></p>';
+      out.hidden=false;
+      out.focus();
+      var btn=out.querySelector('[data-copy-post]');
+      if(btn) copyFrom(out, btn, 'pd-post', 'Copied. Edit the draft so it matches a real job before you publish.');
+    });
+    form.addEventListener('reset',function(){ out.hidden=true; out.innerHTML=''; });
+  });
 })();
