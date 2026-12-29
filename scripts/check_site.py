@@ -185,6 +185,8 @@ def main():
         errors.append("site.js: new tool handlers missing")
     if "data-service-list" not in site_js or "data-review-replies" not in site_js or "data-description-drafts" not in site_js:
         errors.append("site.js: reply or description draft handlers missing")
+    if "data-rank-log" not in site_js:
+        errors.append("site.js: rank log handler missing")
     hub = (ROOT / "local-seo-guides/index.html").read_text()
     for href in [
         "/google-business-profile-categories-for-trades/",
@@ -209,6 +211,10 @@ def main():
         "/google-business-profile-questions/",
         "/gbp-review-reply-drafts/",
         "/gbp-description-drafts/",
+        "/multi-location-google-profiles-for-trades/",
+        "/local-links-for-trades/",
+        "/track-map-pack-rankings-honestly/",
+        "/map-pack-rank-log/",
     ]:
         if href not in hub:
             errors.append(f"local-seo-guides missing {href}")
@@ -223,6 +229,10 @@ def main():
         errors.append("index.html missing review-reply or insights links")
     if "/gbp-description-drafts/" not in home or "/local-landing-pages-for-trades/" not in home:
         errors.append("index.html missing description drafts or landing-page links")
+    if "/multi-location-google-profiles-for-trades/" not in home or "/map-pack-rank-log/" not in home:
+        errors.append("index.html missing multi-location or rank-log links")
+    if "/local-links-for-trades/" not in home or "/track-map-pack-rankings-honestly/" not in home:
+        errors.append("index.html missing local-links or honest ranking links")
     health = (ROOT / "gbp-health-check/index.html").read_text()
     if "/google-business-profile-categories-for-trades/" not in health:
         errors.append("gbp-health-check category link not updated")
@@ -267,6 +277,10 @@ def main():
         "/google-business-profile-questions/",
         "/gbp-review-reply-drafts/",
         "/gbp-description-drafts/",
+        "/multi-location-google-profiles-for-trades/",
+        "/local-links-for-trades/",
+        "/track-map-pack-rankings-honestly/",
+        "/map-pack-rank-log/",
         "/contact.html",
         "/local-seo-for-electricians/",
         "/local-seo-for-roofers/",
@@ -296,6 +310,10 @@ def main():
         "google-business-profile-questions",
         "gbp-review-reply-drafts",
         "gbp-description-drafts",
+        "multi-location-google-profiles-for-trades",
+        "local-links-for-trades",
+        "track-map-pack-rankings-honestly",
+        "map-pack-rank-log",
     ]:
         if slug not in llms:
             errors.append(f"llms.txt missing {slug}")
@@ -340,6 +358,10 @@ def main():
         "google-business-profile-questions/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "gbp-review-reply-drafts/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
         "gbp-description-drafts/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
+        "multi-location-google-profiles-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "local-links-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "track-map-pack-rankings-honestly/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "map-pack-rank-log/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
     }
     for rel, types in required_schema.items():
         text = (ROOT / rel).read_text()

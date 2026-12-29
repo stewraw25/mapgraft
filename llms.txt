@@ -61,6 +61,10 @@ Website: https://mapgraft.co.uk/
 - [GBP questions](https://mapgraft.co.uk/google-business-profile-questions/): the Q&A API was discontinued on 3 November 2025. Answer existing questions if the section is still there. Do not create a second profile.
 - [Review reply drafts](https://mapgraft.co.uk/gbp-review-reply-drafts/): draft a labelled example reply to a positive, short or critical review. Nothing is posted to Google.
 - [Description drafts](https://mapgraft.co.uk/gbp-description-drafts/): draft a labelled example profile description and count the characters. Nothing is posted to Google.
+- [Multi-location profiles](https://mapgraft.co.uk/multi-location-google-profiles-for-trades/): a service-area trade gets one profile unless locations have separate staff and service areas. No ranking promise.
+- [Local links](https://mapgraft.co.uk/local-links-for-trades/): look for honest local links. Do not buy link packages. Distinct from citations. No ranking promise.
+- [Honest Map Pack checks](https://mapgraft.co.uk/track-map-pack-rankings-honestly/): record the search, place, date and what you saw. One search is not a fixed rank.
+- [Map Pack rank log](https://mapgraft.co.uk/map-pack-rank-log/): a browser notebook for Map Pack checks you actually ran. Not a ranking score.
 
 ## Site pages
 
@@ -86,4 +90,6 @@ Website: https://mapgraft.co.uk/
 - Can a trade add a town or keywords to the Google business name? Only if that wording is part of the real-world name. Extra keywords can lead to suspension.
 - How should a UK trade reply to a Google review? Verify the profile, keep the reply short, leave private details out, and flag a review that breaks Google's rules. Do not offer a reward.
 - How long can a Google Business Profile description be? Google says the description must not exceed 750 characters and must not include URLs or HTML.
+- Can a travelling trade create a Google profile for every town? No. Google says a service-area business is allowed one profile unless it has different locations with separate staff and service areas.
+- Can a trade pay for a better local ranking? No. Google says there is no way to request or pay for a better local ranking.
 - Where can AI crawlers read a site summary? https://mapgraft.co.uk/llms.txt lists the main pages, trade guides and tools. robots.txt allows Googlebot, Bingbot, BingPreview, DuckDuckBot and named AI search bots.

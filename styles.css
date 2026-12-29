@@ -344,6 +344,9 @@ details p{color:var(--text-2)}
 .tool-result h3{margin-top:1rem}
 .tool-result textarea{width:100%;min-height:7.5rem;background:var(--bg);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;padding:.7rem .85rem;font:inherit}
 .tool-result ul{margin:.4rem 0 0;padding-left:1.2rem}
+.rank-log{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.7rem}
+.rank-log li{display:grid;gap:.2rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem}
+.rank-log span{color:var(--text-2);font-size:.95rem}
 .note{color:var(--muted);font-size:.92rem}
 pre.tool-result{overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:pre}
 pre.tool-result code{font-size:.88rem;line-height:1.45}

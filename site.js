@@ -509,4 +509,50 @@
     });
     form.addEventListener('reset',function(){ out.hidden=true; out.innerHTML=''; });
   });
+
+  /* Map Pack rank log: records only what the user typed */
+  document.querySelectorAll('[data-rank-log]').forEach(function(form){
+    var out=document.querySelector('[data-rank-result]');
+    if(!out) return;
+    var entries=[];
+    var labels={appeared:'Appeared in the local results', missing:'Did not appear in the local results', unsure:'Could not tell'};
+    function val(name){ var i=form.querySelector('[name='+name+']'); return i?i.value.trim():''; }
+    function render(){
+      if(!entries.length){ out.hidden=true; out.innerHTML=''; return; }
+      var lines=entries.map(function(e, i){
+        return (i+1)+'. [Example log] '+e.date+' | from '+e.place+' | searched "'+e.query+'" | '+labels[e.seen]+(e.note?(' | '+e.note):'');
+      });
+      var text=lines.join('\n')+'\n\nThis log records only what was entered. It is not a ranking score, and one search is not a fixed position for every customer.';
+      out.innerHTML='<p class="note">These notes stay in this browser. MapGraft does not receive them. This log is not a ranking score.</p>'+
+        '<ol class="rank-log">'+entries.map(function(e){
+          return '<li><strong>'+escHtml(e.query)+'</strong><span>From '+escHtml(e.place)+' on '+escHtml(e.date)+'</span><span>'+escHtml(labels[e.seen])+'</span>'+(e.note?'<span>'+escHtml(e.note)+'</span>':'')+'</li>';
+        }).join('')+'</ol>'+
+        '<h3>Copyable log</h3><textarea id="rl-log" readonly>'+escHtml(text)+'</textarea>'+
+        '<button class="btn btn-ghost btn-sm" type="button" data-copy-rank>Copy</button>'+
+        '<p data-copy-status class="note" aria-live="polite"></p>'+
+        '<p><a href="/track-map-pack-rankings-honestly/">Read the honest Map Pack checks guide</a></p>';
+      out.hidden=false;
+      var btn=out.querySelector('[data-copy-rank]');
+      if(btn) copyFrom(out, btn, 'rl-log', 'Copied. Keep the place and date with each check.');
+    }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var query=cleanField(val('query')), place=cleanField(val('place')), date=cleanField(val('date')), seen=val('seen'), note=cleanField(val('note'));
+      if(!query||!place||!date||!labels[seen]){
+        out.hidden=false;
+        out.innerHTML='<p>Add the search, the place you searched from, the date, and what you saw.</p>';
+        out.focus();
+        return;
+      }
+      entries.push({query:query, place:place, date:date, seen:seen, note:note});
+      form.querySelectorAll('input, select').forEach(function(field){ field.value=''; });
+      render();
+      out.focus();
+    });
+    form.addEventListener('reset',function(){
+      entries=[];
+      out.hidden=true;
+      out.innerHTML='';
+    });
+  });
 })();
