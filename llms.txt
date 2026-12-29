@@ -64,6 +64,7 @@ Website: https://mapgraft.co.uk/
 - [Multi-location profiles](https://mapgraft.co.uk/multi-location-google-profiles-for-trades/): a service-area trade gets one profile unless locations have separate staff and service areas. No ranking promise.
 - [Local links](https://mapgraft.co.uk/local-links-for-trades/): look for honest local links. Do not buy link packages. Distinct from citations. No ranking promise.
 - [Honest Map Pack checks](https://mapgraft.co.uk/track-map-pack-rankings-honestly/): record the search, place, date and what you saw. One search is not a fixed rank.
+- [Website and phone](https://mapgraft.co.uk/google-business-profile-website-and-phone/): set the profile website and a phone number the business controls. Chat is only available in some regions. No ranking promise.
 - [Map Pack rank log](https://mapgraft.co.uk/map-pack-rank-log/): a browser notebook for Map Pack checks you actually ran. Not a ranking score.
 
 ## Site pages

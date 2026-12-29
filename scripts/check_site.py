@@ -215,6 +215,7 @@ def main():
         "/local-links-for-trades/",
         "/track-map-pack-rankings-honestly/",
         "/map-pack-rank-log/",
+        "/google-business-profile-website-and-phone/",
     ]:
         if href not in hub:
             errors.append(f"local-seo-guides missing {href}")
@@ -233,6 +234,8 @@ def main():
         errors.append("index.html missing multi-location or rank-log links")
     if "/local-links-for-trades/" not in home or "/track-map-pack-rankings-honestly/" not in home:
         errors.append("index.html missing local-links or honest ranking links")
+    if "/google-business-profile-website-and-phone/" not in home:
+        errors.append("index.html missing website and phone guide link")
     health = (ROOT / "gbp-health-check/index.html").read_text()
     if "/google-business-profile-categories-for-trades/" not in health:
         errors.append("gbp-health-check category link not updated")
@@ -281,6 +284,7 @@ def main():
         "/local-links-for-trades/",
         "/track-map-pack-rankings-honestly/",
         "/map-pack-rank-log/",
+        "/google-business-profile-website-and-phone/",
         "/contact.html",
         "/local-seo-for-electricians/",
         "/local-seo-for-roofers/",
@@ -314,6 +318,7 @@ def main():
         "local-links-for-trades",
         "track-map-pack-rankings-honestly",
         "map-pack-rank-log",
+        "google-business-profile-website-and-phone",
     ]:
         if slug not in llms:
             errors.append(f"llms.txt missing {slug}")
@@ -362,6 +367,7 @@ def main():
         "local-links-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "track-map-pack-rankings-honestly/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "map-pack-rank-log/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
+        "google-business-profile-website-and-phone/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
     }
     for rel, types in required_schema.items():
         text = (ROOT / rel).read_text()
