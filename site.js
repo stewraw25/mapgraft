@@ -204,7 +204,9 @@
   var vid=document.querySelector('.hero-video');
   if(vid){
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduce){ vid.removeAttribute('autoplay'); try{ vid.pause(); }catch(e){} }
+    var narrow=window.matchMedia&&window.matchMedia('(max-width: 767px)').matches;
+    var saveData=navigator.connection&&navigator.connection.saveData;
+    if(reduce||narrow||saveData){ vid.removeAttribute('autoplay'); vid.preload='none'; try{ vid.pause(); }catch(e){} }
     else{
       var mark=function(){ vid.classList.add('is-playing'); };
       vid.addEventListener('playing',mark);

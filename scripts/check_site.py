@@ -367,6 +367,7 @@ def main():
         "/contact.html",
         "/local-seo-for-electricians/",
         "/local-seo-for-roofers/",
+        "/local-seo-for-locksmiths/",
     ]:
         if f"https://mapgraft.co.uk{loc}" not in sitemap:
             errors.append(f"sitemap.xml missing {loc}")
@@ -403,6 +404,7 @@ def main():
         "ai-search-for-local-trades",
         "christmas-new-year-google-business-profile",
         "local-seo-tools",
+        "local-seo-for-locksmiths",
     ]:
         if slug not in llms:
             errors.append(f"llms.txt missing {slug}")
@@ -426,6 +428,7 @@ def main():
         "contact.html": ["FAQPage", "BreadcrumbList", "ContactPage"],
         "local-seo-for-electricians/index.html": ["Service", "FAQPage", "BreadcrumbList"],
         "local-seo-for-roofers/index.html": ["Service", "FAQPage", "BreadcrumbList"],
+        "local-seo-for-locksmiths/index.html": ["Article", "HowTo", "FAQPage", "BreadcrumbList"],
         "google-business-profile-categories-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "google-business-profile-photos-and-posts/index.html": ["FAQPage", "BreadcrumbList", "Article"],
         "local-citations-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article"],

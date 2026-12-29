@@ -51,7 +51,7 @@ strong{font-weight:700}
 @media (max-width:380px){.logo .logo-lockup{height:36px}}
 .logo .g{color:var(--amber)}
 .nav{display:flex;align-items:center;gap:.2rem}
-.nav a{color:var(--text-2);text-decoration:none;padding:.5rem .75rem;border-radius:8px;font-weight:650;font-size:.98rem}
+.nav a{color:var(--text-2);text-decoration:none;padding:.5rem .75rem;border-radius:8px;font-weight:650;font-size:.98rem;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover{background:var(--card);color:var(--text)}
 .nav a[aria-current="page"]{color:var(--text);box-shadow:inset 0 -3px 0 var(--amber)}
 .nav .btn{margin-left:.5rem;color:var(--amber-ink)}
@@ -79,7 +79,7 @@ strong{font-weight:700}
 .btn-ghost:hover{border-color:var(--text-2);background:var(--card)}
 .btn-outline{background:transparent;color:var(--text)!important;border-color:var(--line-strong)}
 .btn-outline:hover{border-color:var(--amber);color:var(--gold)!important}
-.btn-sm{min-height:42px;padding:.55rem 1rem;font-size:1rem}
+.btn-sm{min-height:44px;padding:.55rem 1rem;font-size:1rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
 
 /* Hero */
@@ -125,7 +125,7 @@ strong{font-weight:700}
   font-weight:700;font-size:.78rem;padding:.2rem .55rem;border-radius:999px;white-space:nowrap}
 .status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(52,211,153,.18)}
 .stars{color:var(--gold);letter-spacing:.08em;font-size:1rem}
-.stars .off{color:#4b5766}
+.stars .off{color:#7d8b9a}
 .feed{display:grid;gap:.7rem;margin-top:.8rem}
 .feed-item{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem;font-size:.93rem}
 .feed-head{display:flex;justify-content:space-between;gap:.5rem;align-items:center;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
@@ -265,16 +265,16 @@ details p{color:var(--text-2)}
 .pick .pp small{font-size:.9rem;color:var(--muted);font-family:system-ui,sans-serif;font-weight:600}
 .pick .pd{display:block;color:var(--text-2);font-size:.9rem;margin-top:.25rem}
 .pick .rec{position:absolute;right:.7rem;top:.7rem;background:var(--amber);color:var(--amber-ink);font-size:.7rem;font-weight:800;padding:.1rem .45rem;border-radius:4px;text-transform:uppercase;letter-spacing:.06em}
-.check-row{display:flex;gap:.7rem;align-items:flex-start;background:var(--bg-2);border:1px dashed var(--line-strong);border-radius:10px;padding:.8rem .95rem;margin-bottom:1.2rem;cursor:pointer}
-.check-row input{width:1.2rem;height:1.2rem;margin-top:.25rem;accent-color:var(--amber);flex:none}
+.check-row{display:flex;gap:.7rem;align-items:flex-start;background:var(--bg-2);border:1px dashed var(--line-strong);border-radius:10px;padding:.8rem .95rem;margin-bottom:1.2rem;cursor:pointer;min-height:44px}
+.check-row input{width:1.35rem;height:1.35rem;margin-top:.25rem;accent-color:var(--amber);flex:none}
 .check-row span{color:var(--text-2);font-size:.96rem}
 .check-row strong{color:var(--text)}
 .form-grid{display:grid;gap:1rem;margin-bottom:1rem}
 @media (min-width:700px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
 .field label{display:block;font-weight:700;margin-bottom:.35rem;font-size:.96rem}
 .field input,.field select{width:100%;min-height:50px;background:var(--bg);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;padding:.65rem .85rem;font:inherit}
-.field input::placeholder{color:#6b7785}
-.field input:focus,.field select:focus{border-color:var(--amber);outline:none;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.field input::placeholder{color:#9aa6b4}
+.field input:focus,.field select:focus{border-color:var(--amber);outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
 .field .err{display:none;color:#fca5a5;font-size:.88rem;margin-top:.3rem}
 .field.invalid input{border-color:#f87171}
 .field.invalid .err{display:block}
@@ -323,22 +323,22 @@ details p{color:var(--text-2)}
   .table-scroll tbody th{display:block;border:0;padding:.2rem 0 .4rem;color:var(--gold)}
   .table-scroll tbody td{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:.4rem 0;text-align:right}
   .table-scroll tbody td::before{color:var(--muted);font-weight:600;text-align:left}
-  .table-scroll tbody td:nth-child(2)::before{content:"Core £59"}
-  .table-scroll tbody td:nth-child(3)::before{content:"Growth £79"}
-  .table-scroll tbody td:nth-child(4)::before{content:"Map-Pack Pro £129"}
+  .table-scroll tbody td::before{content:attr(data-label)}
 }
 
 /* Tools */
 .tool-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.15rem 1.3rem}
 .check-form{display:grid;gap:.7rem;margin-top:1rem}
 .check-row{display:flex;gap:.8rem;align-items:flex-start;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:.85rem .9rem;cursor:pointer}
-.check-row input{width:1.2rem;height:1.2rem;margin-top:.2rem;flex:none;accent-color:var(--amber)}
+.check-row{min-height:44px}
+.check-row input{width:1.35rem;height:1.35rem;margin-top:.2rem;flex:none;accent-color:var(--amber)}
 .check-row span{display:grid;gap:.2rem}
 .check-row small{color:var(--text-2);font-size:.92rem}
 .tool-form{display:grid;gap:.9rem;margin-top:1rem}
 .tool-form label{font-weight:700}
 .tool-form input[type=text],.tool-form select{width:100%;min-height:50px;background:var(--bg);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;padding:.65rem .85rem;font:inherit}
-.tool-form input[type=text]:focus,.tool-form select:focus{border-color:var(--amber);outline:none;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.tool-form input[type=text]:focus,.tool-form select:focus{border-color:var(--amber);outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.tool-form input::placeholder,.guide-search input::placeholder{color:#9aa6b4}
 .tool-form fieldset{border:1px solid var(--line);border-radius:12px;padding:.9rem;margin:0;display:grid;gap:.65rem}
 .tool-form fieldset[hidden]{display:none}
 .tool-form legend{font-weight:700;padding:0 .25rem}
@@ -349,7 +349,7 @@ details p{color:var(--text-2)}
 .guide-search{display:grid;gap:.4rem;margin-top:1.1rem;max-width:36rem}
 .guide-search label{font-weight:700}
 .guide-search input{width:100%;min-height:50px;background:var(--bg);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;padding:.65rem .85rem;font:inherit}
-.guide-search input:focus{border-color:var(--amber);outline:none;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.guide-search input:focus{border-color:var(--amber);outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
 .card[hidden]{display:none}
 .tool-result h3{margin-top:1rem}
 .tool-result textarea{width:100%;min-height:7.5rem;background:var(--bg);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;padding:.7rem .85rem;font:inherit}
@@ -360,11 +360,12 @@ details p{color:var(--text-2)}
 .note{color:var(--muted);font-size:.92rem}
 pre.tool-result{overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:pre}
 pre.tool-result code{font-size:.88rem;line-height:1.45}
+.site-footer a{overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:760px){
   .actions .btn{width:100%}
   .page-head h1{font-size:clamp(1.9rem,1.3rem + 3vw,2.6rem)}
   .tool-form .actions{display:grid}
-  .site-footer a{overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px}
   .tool-form input[type=text],.tool-form select,.tool-result textarea,.guide-search input{font-size:16px}
   .site-footer .footer-grid > div:nth-child(2) ul{gap:.45rem}
 }
