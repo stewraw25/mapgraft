@@ -30,18 +30,20 @@ Website: https://mapgraft.co.uk/
 - [Local SEO for Roofers](https://mapgraft.co.uk/local-seo-for-roofers/): Local SEO and Google Map Pack guide for UK roofers and roofing contractors, with a GBP checklist for roof repairs, re-roofs and storm damage work.
 - [Local SEO for Builders](https://mapgraft.co.uk/local-seo-for-builders/): Local SEO and Google Map Pack guide for UK builders and building contractors, with a GBP checklist for extensions, renovations and new builds.
 - [Local SEO for EV & Solar Installers](https://mapgraft.co.uk/local-seo-for-ev-solar-installers/): Local SEO and Google Map Pack guide for UK EV charger and solar panel installers, with a GBP checklist, OZEV and MCS accreditation advice, and seasonal content ideas.
+- [Local SEO for Locksmiths](https://mapgraft.co.uk/local-seo-for-locksmiths/): Local SEO guide for UK locksmiths, covering the real trading name, one service-area Google profile, a hidden home address where customers do not visit, and hours the phone is answered.
 
 ## Guides and tools
 
-- [Local SEO guides and tools](https://mapgraft.co.uk/local-seo-guides/): hub for practical UK trade local SEO guides, the GBP health check, review request templates, category picker and post drafts.
+- [Local SEO guides and tools](https://mapgraft.co.uk/local-seo-guides/): hub for practical UK trade local SEO guides, with search across the guide path.
+- [Local SEO tools](https://mapgraft.co.uk/local-seo-tools/): hub for the free browser tools, including the health check, category picker, review templates, post drafts, service list, reply drafts, description drafts and rank log.
 - [How to get Google reviews for trades](https://mapgraft.co.uk/how-to-get-google-reviews-for-trades/): when to ask for an honest Google review, what Google does not allow, example wording and how to reply.
 - [Google Business Profile service areas](https://mapgraft.co.uk/google-business-profile-service-areas/): service-area businesses versus shopfronts, hiding a home address, and listing towns a trade actually covers.
 - [NAP consistency for trades](https://mapgraft.co.uk/nap-consistency-for-trades/): keep business name, address and phone matching on Google, the website and directories.
 - [GBP categories for trades](https://mapgraft.co.uk/google-business-profile-categories-for-trades/): how to choose a primary Google Business Profile category and honest secondary categories.
 - [Photos and posts](https://mapgraft.co.uk/google-business-profile-photos-and-posts/): what a trade should photograph and how to write a useful Google Business Profile post.
 - [Local citations for trades](https://mapgraft.co.uk/local-citations-for-trades/): tidy directories and other listings so name, phone and website match. Distinct from the NAP guide.
-- [Bing Places for trades](https://mapgraft.co.uk/bing-places-for-trades/): claim Bing Places, keep details matching Google, and make trade pages easier for Bing and AI search to read. No ranking or AI-mention promises.
-- [GBP health check](https://mapgraft.co.uk/gbp-health-check/): free browser checklist for Google Business Profile basics. Not a ranking score. Answers stay in the browser.
+- [Bing Places for trades](https://mapgraft.co.uk/bing-places-for-trades/): claim Bing Places and keep details matching Google. No ranking promise.
+- [GBP health check](https://mapgraft.co.uk/gbp-health-check/): free browser checklist for Google Business Profile basics. Not a ranking score. Ticks stay on the device and are not sent to MapGraft.
 - [Google review request templates](https://mapgraft.co.uk/google-review-request-templates/): draft labelled example SMS, WhatsApp and email review requests from trade, town and job.
 - [Category picker](https://mapgraft.co.uk/gbp-category-picker/): suggest a starting primary category and possible secondary categories from the trade and extra work. Confirm live names in Google.
 - [Post drafts](https://mapgraft.co.uk/gbp-post-drafts/): draft a labelled example Google Business Profile post from trade, town and topic. Nothing is posted to Google from the page.
@@ -49,6 +51,27 @@ Website: https://mapgraft.co.uk/
 - [Duplicate Google Business listings](https://mapgraft.co.uk/duplicate-google-business-listings/): Google allows one profile per business. How to deal with extras without creating another profile.
 - [GBP suspension and reinstatement](https://mapgraft.co.uk/gbp-suspension-and-reinstatement/): what to do if Google suspends a profile, using Google's appeals tool. No reinstatement promise.
 - [LocalBusiness schema for trades](https://mapgraft.co.uk/local-business-schema-for-trades/): mark up business facts already shown on the website. No ranking or rich-result promise.
+- [GBP verification](https://mapgraft.co.uk/google-business-profile-verification/): verify a Google Business Profile with the method Google offers. Do not create a second profile. No ranking promise.
+- [Business name](https://mapgraft.co.uk/google-business-profile-business-name/): use the real trading name. Keep towns, slogans and keywords out of the profile name.
+- [GBP services](https://mapgraft.co.uk/google-business-profile-services/): list the jobs a customer can ask for. Distinct from categories. No call or ranking promise.
+- [GBP hours](https://mapgraft.co.uk/google-business-profile-hours/): publish the hours the phone is answered, and use special hours for bank holidays.
+- [Service list](https://mapgraft.co.uk/gbp-service-list/): tick the jobs you do and copy a labelled example service list. Nothing is posted to Google from the page.
+- [Review replies](https://mapgraft.co.uk/google-review-replies-for-trades/): reply to Google reviews on a verified profile, keep private details out, and flag reviews that break Google's rules. No invented reviews.
+- [GBP insights](https://mapgraft.co.uk/google-business-profile-insights/): read views, searches, calls, directions and website clicks on a verified profile. Use the figures Google shows.
+- [GBP description](https://mapgraft.co.uk/google-business-profile-description/): write the From the business text within 750 characters. No URLs, HTML, promotions or prices.
+- [Local landing pages](https://mapgraft.co.uk/local-landing-pages-for-trades/): add a useful service or town page on a trade website. Do not publish near-identical town pages.
+- [GBP questions](https://mapgraft.co.uk/google-business-profile-questions/): the Q&A API was discontinued on 3 November 2025. Answer existing questions if the section is still there. Do not create a second profile.
+- [Review reply drafts](https://mapgraft.co.uk/gbp-review-reply-drafts/): draft a labelled example reply to a positive, short or critical review. Nothing is posted to Google.
+- [Description drafts](https://mapgraft.co.uk/gbp-description-drafts/): draft a labelled example profile description and count the characters. Nothing is posted to Google.
+- [Multi-location profiles](https://mapgraft.co.uk/multi-location-google-profiles-for-trades/): a service-area trade gets one profile unless locations have separate staff and service areas. No ranking promise.
+- [Local links](https://mapgraft.co.uk/local-links-for-trades/): look for honest local links. Do not buy link packages. Distinct from citations. No ranking promise.
+- [Honest Map Pack checks](https://mapgraft.co.uk/track-map-pack-rankings-honestly/): record the search, place, date and what you saw. One search is not a fixed rank.
+- [Website and phone](https://mapgraft.co.uk/google-business-profile-website-and-phone/): set the profile website and a phone number the business controls. Chat is only available in some regions. No ranking promise.
+- [Owners and managers](https://mapgraft.co.uk/google-business-profile-owners-and-managers/): invite a manager without sharing the Google password. Stay the owner. No ranking promise.
+- [Review link and QR code](https://mapgraft.co.uk/google-review-link-and-qr-code/): copy Google's review link or QR code on a computer browser. Do not offer a reward. No ranking promise.
+- [AI search for trades](https://mapgraft.co.uk/ai-search-for-local-trades/): what Google, OpenAI, Microsoft and Perplexity publish about eligibility. No mention promise.
+- [Christmas and New Year](https://mapgraft.co.uk/christmas-new-year-google-business-profile/): holiday hours, a longer closure, and a post only when the facts changed. No ranking promise.
+- [Map Pack rank log](https://mapgraft.co.uk/map-pack-rank-log/): a browser notebook for Map Pack checks you actually ran. Not a ranking score.
 
 ## Site pages
 
@@ -70,4 +93,10 @@ Website: https://mapgraft.co.uk/
 - Should a UK trade claim Bing Places? Yes, if a listing exists or customers use Bing. Keep the details matching Google. Claiming Bing Places does not guarantee a ranking or an AI mention.
 - Should a home-based trade put a home address on Apple Maps? Apple's location guidance treats residential and mobile businesses as not eligible for a location record. Do not publish a home address just to get a pin.
 - What if Google suspends a Business Profile? Follow Google's guidelines, do not create a new profile for the same business, and use Google's appeals tool. MapGraft does not guarantee reinstatement.
+- How should a UK trade verify a Google Business Profile? Use the method Google offers. Do not create a second profile. MapGraft does not promise a ranking after verification.
+- Can a trade add a town or keywords to the Google business name? Only if that wording is part of the real-world name. Extra keywords can lead to suspension.
+- How should a UK trade reply to a Google review? Verify the profile, keep the reply short, leave private details out, and flag a review that breaks Google's rules. Do not offer a reward.
+- How long can a Google Business Profile description be? Google says the description must not exceed 750 characters and must not include URLs or HTML.
+- Can a travelling trade create a Google profile for every town? No. Google says a service-area business is allowed one profile unless it has different locations with separate staff and service areas.
+- Can a trade pay for a better local ranking? No. Google says there is no way to request or pay for a better local ranking.
 - Where can AI crawlers read a site summary? https://mapgraft.co.uk/llms.txt lists the main pages, trade guides and tools. robots.txt allows Googlebot, Bingbot, BingPreview, DuckDuckBot and named AI search bots.
