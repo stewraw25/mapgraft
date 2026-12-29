@@ -40,7 +40,7 @@ Website: https://mapgraft.co.uk/
 - [GBP categories for trades](https://mapgraft.co.uk/google-business-profile-categories-for-trades/): how to choose a primary Google Business Profile category and honest secondary categories.
 - [Photos and posts](https://mapgraft.co.uk/google-business-profile-photos-and-posts/): what a trade should photograph and how to write a useful Google Business Profile post.
 - [Local citations for trades](https://mapgraft.co.uk/local-citations-for-trades/): tidy directories and other listings so name, phone and website match. Distinct from the NAP guide.
-- [Bing Places for trades](https://mapgraft.co.uk/bing-places-for-trades/): claim Bing Places, keep details matching Google, and make trade pages easier for Bing and AI search to read. No ranking or AI-mention promises.
+- [Bing Places for trades](https://mapgraft.co.uk/bing-places-for-trades/): claim Bing Places and keep details matching Google. No ranking promise.
 - [GBP health check](https://mapgraft.co.uk/gbp-health-check/): free browser checklist for Google Business Profile basics. Not a ranking score. Answers stay in the browser.
 - [Google review request templates](https://mapgraft.co.uk/google-review-request-templates/): draft labelled example SMS, WhatsApp and email review requests from trade, town and job.
 - [Category picker](https://mapgraft.co.uk/gbp-category-picker/): suggest a starting primary category and possible secondary categories from the trade and extra work. Confirm live names in Google.
@@ -67,6 +67,8 @@ Website: https://mapgraft.co.uk/
 - [Website and phone](https://mapgraft.co.uk/google-business-profile-website-and-phone/): set the profile website and a phone number the business controls. Chat is only available in some regions. No ranking promise.
 - [Owners and managers](https://mapgraft.co.uk/google-business-profile-owners-and-managers/): invite a manager without sharing the Google password. Stay the owner. No ranking promise.
 - [Review link and QR code](https://mapgraft.co.uk/google-review-link-and-qr-code/): copy Google's review link or QR code on a computer browser. Do not offer a reward. No ranking promise.
+- [AI search for trades](https://mapgraft.co.uk/ai-search-for-local-trades/): what Google, OpenAI, Microsoft and Perplexity publish about eligibility. No mention promise.
+- [Christmas and New Year](https://mapgraft.co.uk/christmas-new-year-google-business-profile/): holiday hours, a longer closure, and a post only when the facts changed. No ranking promise.
 - [Map Pack rank log](https://mapgraft.co.uk/map-pack-rank-log/): a browser notebook for Map Pack checks you actually ran. Not a ranking score.
 
 ## Site pages

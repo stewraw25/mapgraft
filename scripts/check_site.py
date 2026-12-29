@@ -218,6 +218,8 @@ def main():
         "/google-business-profile-website-and-phone/",
         "/google-business-profile-owners-and-managers/",
         "/google-review-link-and-qr-code/",
+        "/ai-search-for-local-trades/",
+        "/christmas-new-year-google-business-profile/",
     ]:
         if href not in hub:
             errors.append(f"local-seo-guides missing {href}")
@@ -240,6 +242,10 @@ def main():
         errors.append("index.html missing website and phone guide link")
     if "/google-business-profile-owners-and-managers/" not in home or "/google-review-link-and-qr-code/" not in home:
         errors.append("index.html missing owners or review-link guide links")
+    if "/ai-search-for-local-trades/" not in home or "/christmas-new-year-google-business-profile/" not in home:
+        errors.append("index.html missing AI search or holiday guide links")
+    if 'id="start"' not in hub or 'id="advanced"' not in hub:
+        errors.append("local-seo-guides missing beginner-to-advanced path sections")
     health = (ROOT / "gbp-health-check/index.html").read_text()
     if "/google-business-profile-categories-for-trades/" not in health:
         errors.append("gbp-health-check category link not updated")
@@ -291,6 +297,8 @@ def main():
         "/google-business-profile-website-and-phone/",
         "/google-business-profile-owners-and-managers/",
         "/google-review-link-and-qr-code/",
+        "/ai-search-for-local-trades/",
+        "/christmas-new-year-google-business-profile/",
         "/contact.html",
         "/local-seo-for-electricians/",
         "/local-seo-for-roofers/",
@@ -327,6 +335,8 @@ def main():
         "google-business-profile-website-and-phone",
         "google-business-profile-owners-and-managers",
         "google-review-link-and-qr-code",
+        "ai-search-for-local-trades",
+        "christmas-new-year-google-business-profile",
     ]:
         if slug not in llms:
             errors.append(f"llms.txt missing {slug}")
@@ -378,6 +388,8 @@ def main():
         "google-business-profile-website-and-phone/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "google-business-profile-owners-and-managers/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "google-review-link-and-qr-code/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "ai-search-for-local-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "christmas-new-year-google-business-profile/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
     }
     for rel, types in required_schema.items():
         text = (ROOT / rel).read_text()
