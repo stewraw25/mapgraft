@@ -183,6 +183,8 @@ def main():
         errors.append("site.js: Worker endpoint missing")
     if "data-category-picker" not in site_js or "data-post-drafts" not in site_js:
         errors.append("site.js: new tool handlers missing")
+    if "data-service-list" not in site_js or "data-review-replies" not in site_js or "data-description-drafts" not in site_js:
+        errors.append("site.js: reply or description draft handlers missing")
     hub = (ROOT / "local-seo-guides/index.html").read_text()
     for href in [
         "/google-business-profile-categories-for-trades/",
@@ -200,6 +202,13 @@ def main():
         "/google-business-profile-services/",
         "/google-business-profile-hours/",
         "/gbp-service-list/",
+        "/google-review-replies-for-trades/",
+        "/google-business-profile-insights/",
+        "/google-business-profile-description/",
+        "/local-landing-pages-for-trades/",
+        "/google-business-profile-questions/",
+        "/gbp-review-reply-drafts/",
+        "/gbp-description-drafts/",
     ]:
         if href not in hub:
             errors.append(f"local-seo-guides missing {href}")
@@ -210,6 +219,10 @@ def main():
         errors.append("index.html missing Apple or suspension guide links")
     if "/google-business-profile-verification/" not in home or "/gbp-service-list/" not in home:
         errors.append("index.html missing verification or service-list links")
+    if "/google-review-replies-for-trades/" not in home or "/google-business-profile-insights/" not in home:
+        errors.append("index.html missing review-reply or insights links")
+    if "/gbp-description-drafts/" not in home or "/local-landing-pages-for-trades/" not in home:
+        errors.append("index.html missing description drafts or landing-page links")
     health = (ROOT / "gbp-health-check/index.html").read_text()
     if "/google-business-profile-categories-for-trades/" not in health:
         errors.append("gbp-health-check category link not updated")
@@ -247,6 +260,13 @@ def main():
         "/google-business-profile-services/",
         "/google-business-profile-hours/",
         "/gbp-service-list/",
+        "/google-review-replies-for-trades/",
+        "/google-business-profile-insights/",
+        "/google-business-profile-description/",
+        "/local-landing-pages-for-trades/",
+        "/google-business-profile-questions/",
+        "/gbp-review-reply-drafts/",
+        "/gbp-description-drafts/",
         "/contact.html",
         "/local-seo-for-electricians/",
         "/local-seo-for-roofers/",
@@ -269,6 +289,13 @@ def main():
         "google-business-profile-services",
         "google-business-profile-hours",
         "gbp-service-list",
+        "google-review-replies-for-trades",
+        "google-business-profile-insights",
+        "google-business-profile-description",
+        "local-landing-pages-for-trades",
+        "google-business-profile-questions",
+        "gbp-review-reply-drafts",
+        "gbp-description-drafts",
     ]:
         if slug not in llms:
             errors.append(f"llms.txt missing {slug}")
@@ -306,6 +333,13 @@ def main():
         "google-business-profile-services/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "google-business-profile-hours/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "gbp-service-list/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
+        "google-review-replies-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-business-profile-insights/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-business-profile-description/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "local-landing-pages-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-business-profile-questions/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "gbp-review-reply-drafts/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
+        "gbp-description-drafts/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
     }
     for rel, types in required_schema.items():
         text = (ROOT / rel).read_text()

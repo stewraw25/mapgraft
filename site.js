@@ -431,4 +431,82 @@
       setTimeout(showJobs,0);
     });
   });
+
+  function escHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function cleanField(s){
+    return String(s||'').replace(/https?:\/\/\S+/gi,'').replace(/www\.\S+/gi,'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim();
+  }
+
+  /* Review reply drafts: labelled examples only */
+  document.querySelectorAll('[data-review-replies]').forEach(function(form){
+    var out=document.querySelector('[data-reply-result]');
+    if(!out) return;
+    function val(name){ var i=form.querySelector('[name='+name+']'); return i?i.value.trim():''; }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var kind=val('kind'), job=cleanField(val('job')), name=cleanField(val('name'));
+      if(!kind){
+        out.hidden=false;
+        out.innerHTML='<p>Choose the kind of review to draft an example reply.</p>';
+        out.focus();
+        return;
+      }
+      var thanks=name?('Thanks, '+name+'.'):'Thanks for the review.';
+      var body;
+      if(kind==='critical'){
+        body='[Example] '+thanks+' Sorry this did not go as it should. Please call or email so we can look at what happened.';
+      }else if(kind==='short'){
+        body='[Example] '+thanks+' '+(job?('Glad the '+job+' was useful.'):'Glad the work was useful.');
+      }else{
+        body='[Example] '+thanks+' '+(job?('Glad the '+job+' went smoothly.'):'Glad we could help.');
+      }
+      out.innerHTML='<p class="note">This is an example draft, not a reply to a real customer. Edit it so it matches the review, and leave out addresses, phone numbers and invoice details.</p>'+
+        '<h3>Example reply</h3><textarea id="rr-reply" readonly>'+escHtml(body)+'</textarea>'+
+        '<button class="btn btn-ghost btn-sm" type="button" data-copy-reply>Copy</button>'+
+        '<p data-copy-status class="note" aria-live="polite"></p>'+
+        '<p><a href="/google-review-replies-for-trades/">Read the review replies guide</a></p>';
+      out.hidden=false;
+      out.focus();
+      var btn=out.querySelector('[data-copy-reply]');
+      if(btn) copyFrom(out, btn, 'rr-reply', 'Copied. Edit the draft so it matches the real review before you post it.');
+    });
+    form.addEventListener('reset',function(){ out.hidden=true; out.innerHTML=''; });
+  });
+
+  /* Description drafts: labelled examples, 750 character limit */
+  document.querySelectorAll('[data-description-drafts]').forEach(function(form){
+    var out=document.querySelector('[data-description-result]');
+    if(!out) return;
+    function val(name){ var i=form.querySelector('[name='+name+']'); return i?i.value.trim():''; }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var raw=val('trade')+' '+val('jobs')+' '+val('area')+' '+val('years');
+      var trade=cleanField(val('trade')), jobs=cleanField(val('jobs')), area=cleanField(val('area')), years=cleanField(val('years'));
+      if(!trade||!jobs||!area){
+        out.hidden=false;
+        out.innerHTML='<p>Add the trade, the main jobs and the area you cover.</p>';
+        out.focus();
+        return;
+      }
+      var article=/^[aeiou]/i.test(trade)?'an ':'a ';
+      var body='We are '+article+trade+' covering '+jobs+' in '+area+' and nearby. We explain the work before we start, and we leave the work area tidy. Call during the hours on this profile to book a visit.';
+      if(years) body='We are '+article+trade+' covering '+jobs+' in '+area+' and nearby. We have been trading for '+years+' years. We explain the work before we start, and we leave the work area tidy. Call during the hours on this profile to book a visit.';
+      if(body.length>750) body=body.slice(0,747).replace(/\s+\S*$/,'')+'...';
+      var stripped=/https?:\/\/|www\./i.test(raw);
+      out.innerHTML='<p class="note">This is an example draft, not text from a real profile. Edit it so every detail is true. Do not add a link, price or offer.'+(stripped?' A web address was left out, because Google does not allow URLs in the description.':'')+'</p>'+
+        '<p><strong>'+body.length+' of 750 characters.</strong></p>'+
+        '<h3>Example description</h3><textarea id="dd-desc" readonly>'+escHtml('[Example] '+body)+'</textarea>'+
+        '<p class="note">Remove the [Example] label before you paste the description into Google. The character count is for the description itself.</p>'+
+        '<button class="btn btn-ghost btn-sm" type="button" data-copy-desc>Copy</button>'+
+        '<p data-copy-status class="note" aria-live="polite"></p>'+
+        '<p><a href="/google-business-profile-description/">Read the description guide</a></p>';
+      out.hidden=false;
+      out.focus();
+      var btn=out.querySelector('[data-copy-desc]');
+      if(btn) copyFrom(out, btn, 'dd-desc', 'Copied. Remove the [Example] label and edit the draft so every detail is true before you save it on Google.');
+    });
+    form.addEventListener('reset',function(){ out.hidden=true; out.innerHTML=''; });
+  });
 })();

@@ -352,5 +352,6 @@ pre.tool-result code{font-size:.88rem;line-height:1.45}
   .page-head h1{font-size:clamp(1.9rem,1.3rem + 3vw,2.6rem)}
   .tool-form .actions{display:grid}
   .site-footer a{overflow-wrap:anywhere}
-  .tool-result textarea{font-size:16px}
+  .tool-form input[type=text],.tool-form select,.tool-result textarea{font-size:16px}
+  .site-footer .footer-grid > div:nth-child(2) ul{gap:.45rem}
 }
