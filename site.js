@@ -384,4 +384,51 @@
     });
     form.addEventListener('reset',function(){ out.hidden=true; out.innerHTML=''; });
   });
+
+  /* Service list: labelled example jobs only */
+  document.querySelectorAll('[data-service-list]').forEach(function(form){
+    var out=document.querySelector('[data-service-result]');
+    if(!out) return;
+    var trade=form.querySelector('[name=trade]');
+    function showJobs(){
+      var value=trade?trade.value:'';
+      form.querySelectorAll('[data-trade-jobs]').forEach(function(box){
+        var on=box.getAttribute('data-trade-jobs')===value;
+        box.hidden=!on;
+        if(!on) box.querySelectorAll('input[type=checkbox]').forEach(function(i){ i.checked=false; });
+      });
+    }
+    if(trade) trade.addEventListener('change',function(){
+      showJobs();
+      out.hidden=true;
+      out.innerHTML='';
+    });
+    showJobs();
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var value=trade?trade.value:'';
+      var jobs=Array.prototype.slice.call(form.querySelectorAll('[data-trade-jobs]:not([hidden]) input[type=checkbox]:checked')).map(function(i){ return i.value; });
+      if(!value||!jobs.length){
+        out.hidden=false;
+        out.innerHTML='<p>Choose a trade and tick at least one job you actually do.</p>';
+        out.focus();
+        return;
+      }
+      var lines=jobs.map(function(job){ return '- '+job; }).join('\n');
+      var text='[Example] '+value+' services\n'+lines+'\n\nEdit this list so it only includes work you do. Do not add a price or phone number to a custom service name.';
+      out.innerHTML='<p class="note">This is an example list, not a live Google profile. Add or remove jobs before you copy them into Edit services.</p>'+
+        '<h3>Example service list</h3><textarea id="sl-list" readonly>'+text+'</textarea>'+
+        '<button class="btn btn-ghost btn-sm" type="button" data-copy-services>Copy</button>'+
+        '<p data-copy-status class="note" aria-live="polite"></p>'+
+        '<p><a href="/google-business-profile-services/">Read the services guide</a></p>';
+      out.hidden=false;
+      out.focus();
+      var btn=out.querySelector('[data-copy-services]');
+      if(btn) copyFrom(out, btn, 'sl-list', 'Copied. Edit the list so every job is real before you add it to Google.');
+    });
+    form.addEventListener('reset',function(){
+      out.hidden=true; out.innerHTML='';
+      setTimeout(showJobs,0);
+    });
+  });
 })();

@@ -195,6 +195,11 @@ def main():
         "/duplicate-google-business-listings/",
         "/gbp-suspension-and-reinstatement/",
         "/local-business-schema-for-trades/",
+        "/google-business-profile-verification/",
+        "/google-business-profile-business-name/",
+        "/google-business-profile-services/",
+        "/google-business-profile-hours/",
+        "/gbp-service-list/",
     ]:
         if href not in hub:
             errors.append(f"local-seo-guides missing {href}")
@@ -203,6 +208,8 @@ def main():
         errors.append("index.html missing new guide or tool links")
     if "/apple-business-connect-for-trades/" not in home or "/gbp-suspension-and-reinstatement/" not in home:
         errors.append("index.html missing Apple or suspension guide links")
+    if "/google-business-profile-verification/" not in home or "/gbp-service-list/" not in home:
+        errors.append("index.html missing verification or service-list links")
     health = (ROOT / "gbp-health-check/index.html").read_text()
     if "/google-business-profile-categories-for-trades/" not in health:
         errors.append("gbp-health-check category link not updated")
@@ -235,6 +242,11 @@ def main():
         "/duplicate-google-business-listings/",
         "/gbp-suspension-and-reinstatement/",
         "/local-business-schema-for-trades/",
+        "/google-business-profile-verification/",
+        "/google-business-profile-business-name/",
+        "/google-business-profile-services/",
+        "/google-business-profile-hours/",
+        "/gbp-service-list/",
         "/contact.html",
         "/local-seo-for-electricians/",
         "/local-seo-for-roofers/",
@@ -252,6 +264,11 @@ def main():
         "duplicate-google-business-listings",
         "gbp-suspension-and-reinstatement",
         "local-business-schema-for-trades",
+        "google-business-profile-verification",
+        "google-business-profile-business-name",
+        "google-business-profile-services",
+        "google-business-profile-hours",
+        "gbp-service-list",
     ]:
         if slug not in llms:
             errors.append(f"llms.txt missing {slug}")
@@ -284,6 +301,11 @@ def main():
         "duplicate-google-business-listings/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "gbp-suspension-and-reinstatement/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "local-business-schema-for-trades/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-business-profile-verification/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-business-profile-business-name/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-business-profile-services/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-business-profile-hours/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "gbp-service-list/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
     }
     for rel, types in required_schema.items():
         text = (ROOT / rel).read_text()

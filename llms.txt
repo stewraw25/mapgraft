@@ -49,6 +49,11 @@ Website: https://mapgraft.co.uk/
 - [Duplicate Google Business listings](https://mapgraft.co.uk/duplicate-google-business-listings/): Google allows one profile per business. How to deal with extras without creating another profile.
 - [GBP suspension and reinstatement](https://mapgraft.co.uk/gbp-suspension-and-reinstatement/): what to do if Google suspends a profile, using Google's appeals tool. No reinstatement promise.
 - [LocalBusiness schema for trades](https://mapgraft.co.uk/local-business-schema-for-trades/): mark up business facts already shown on the website. No ranking or rich-result promise.
+- [GBP verification](https://mapgraft.co.uk/google-business-profile-verification/): verify a Google Business Profile with the method Google offers. Do not create a second profile. No ranking promise.
+- [Business name](https://mapgraft.co.uk/google-business-profile-business-name/): use the real trading name. Keep towns, slogans and keywords out of the profile name.
+- [GBP services](https://mapgraft.co.uk/google-business-profile-services/): list the jobs a customer can ask for. Distinct from categories. No call or ranking promise.
+- [GBP hours](https://mapgraft.co.uk/google-business-profile-hours/): publish the hours the phone is answered, and use special hours for bank holidays.
+- [Service list](https://mapgraft.co.uk/gbp-service-list/): tick the jobs you do and copy a labelled example service list. Nothing is posted to Google from the page.
 
 ## Site pages
 
@@ -70,4 +75,6 @@ Website: https://mapgraft.co.uk/
 - Should a UK trade claim Bing Places? Yes, if a listing exists or customers use Bing. Keep the details matching Google. Claiming Bing Places does not guarantee a ranking or an AI mention.
 - Should a home-based trade put a home address on Apple Maps? Apple's location guidance treats residential and mobile businesses as not eligible for a location record. Do not publish a home address just to get a pin.
 - What if Google suspends a Business Profile? Follow Google's guidelines, do not create a new profile for the same business, and use Google's appeals tool. MapGraft does not guarantee reinstatement.
+- How should a UK trade verify a Google Business Profile? Use the method Google offers. Do not create a second profile. MapGraft does not promise a ranking after verification.
+- Can a trade add a town or keywords to the Google business name? Only if that wording is part of the real-world name. Extra keywords can lead to suspension.
 - Where can AI crawlers read a site summary? https://mapgraft.co.uk/llms.txt lists the main pages, trade guides and tools. robots.txt allows Googlebot, Bingbot, BingPreview, DuckDuckBot and named AI search bots.
