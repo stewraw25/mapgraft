@@ -33,7 +33,8 @@ Website: https://mapgraft.co.uk/
 
 ## Guides and tools
 
-- [Local SEO guides and tools](https://mapgraft.co.uk/local-seo-guides/): hub for practical UK trade local SEO guides, the GBP health check, review request templates, category picker and post drafts.
+- [Local SEO guides and tools](https://mapgraft.co.uk/local-seo-guides/): hub for practical UK trade local SEO guides, with search across the guide path.
+- [Local SEO tools](https://mapgraft.co.uk/local-seo-tools/): hub for the free browser tools, including the health check, category picker, review templates, post drafts, service list, reply drafts, description drafts and rank log.
 - [How to get Google reviews for trades](https://mapgraft.co.uk/how-to-get-google-reviews-for-trades/): when to ask for an honest Google review, what Google does not allow, example wording and how to reply.
 - [Google Business Profile service areas](https://mapgraft.co.uk/google-business-profile-service-areas/): service-area businesses versus shopfronts, hiding a home address, and listing towns a trade actually covers.
 - [NAP consistency for trades](https://mapgraft.co.uk/nap-consistency-for-trades/): keep business name, address and phone matching on Google, the website and directories.
@@ -41,7 +42,7 @@ Website: https://mapgraft.co.uk/
 - [Photos and posts](https://mapgraft.co.uk/google-business-profile-photos-and-posts/): what a trade should photograph and how to write a useful Google Business Profile post.
 - [Local citations for trades](https://mapgraft.co.uk/local-citations-for-trades/): tidy directories and other listings so name, phone and website match. Distinct from the NAP guide.
 - [Bing Places for trades](https://mapgraft.co.uk/bing-places-for-trades/): claim Bing Places and keep details matching Google. No ranking promise.
-- [GBP health check](https://mapgraft.co.uk/gbp-health-check/): free browser checklist for Google Business Profile basics. Not a ranking score. Answers stay in the browser.
+- [GBP health check](https://mapgraft.co.uk/gbp-health-check/): free browser checklist for Google Business Profile basics. Not a ranking score. Ticks stay on the device and are not sent to MapGraft.
 - [Google review request templates](https://mapgraft.co.uk/google-review-request-templates/): draft labelled example SMS, WhatsApp and email review requests from trade, town and job.
 - [Category picker](https://mapgraft.co.uk/gbp-category-picker/): suggest a starting primary category and possible secondary categories from the trade and extra work. Confirm live names in Google.
 - [Post drafts](https://mapgraft.co.uk/gbp-post-drafts/): draft a labelled example Google Business Profile post from trade, town and topic. Nothing is posted to Google from the page.

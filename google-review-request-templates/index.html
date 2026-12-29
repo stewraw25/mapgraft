@@ -109,8 +109,8 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Local SEO guides",
-     "item": "https://mapgraft.co.uk/local-seo-guides/"
+     "name": "Tools",
+     "item": "https://mapgraft.co.uk/local-seo-tools/"
     },
     {
      "@type": "ListItem",
@@ -134,7 +134,7 @@
       <a href="/">Home</a>
       <a href="/how-it-works.html">How it works</a>
       <a href="/pricing.html">Pricing</a>
-      <a href="/local-seo-guides/" aria-current="page">Guides</a>
+      <a href="/local-seo-guides/">Guides</a><a href="/local-seo-tools/" aria-current="page">Tools</a>
       <a href="/contact.html">Contact</a>
       <a href="/signup.html">Sign up</a>
       <a class="btn btn-primary btn-sm" href="/signup.html">Get started</a>
@@ -144,7 +144,7 @@
 <main id="main">
 <section class="page-head">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/local-seo-guides/">Local SEO guides</a> <span aria-hidden="true">›</span> <span aria-current="page">Review request templates</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/local-seo-tools/">Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Review request templates</span></nav>
     <span class="kicker">Free tool · example wording</span>
     <h1>Google review request templates for trades</h1>
     <p>Fill in your trade, town and the job. The page drafts example SMS, WhatsApp and email wording you can copy. The messages are labelled as examples. Nothing is sent from this page.</p>
@@ -155,13 +155,14 @@
     <div class="tool-panel" data-review-templates>
       <h2 id="tmpl-h">Build an example request</h2>
       <form class="tool-form" data-review-form>
-        <div class="field"><label for="rt-trade">Trade</label><input id="rt-trade" name="trade" required maxlength="60" placeholder="electrician"></div>
-        <div class="field"><label for="rt-town">Town or area</label><input id="rt-town" name="town" required maxlength="60" placeholder="Wrexham"></div>
-        <div class="field"><label for="rt-job">Job</label><input id="rt-job" name="job" required maxlength="80" placeholder="consumer unit replacement"></div>
-        <div class="field"><label for="rt-name">Customer first name <span class="note">(optional)</span></label><input id="rt-name" name="customer" maxlength="40" placeholder="Sam"></div>
-        <div class="actions"><button class="btn btn-primary" type="submit">Create example messages</button></div>
+        <div class="field"><label for="rt-trade">Trade</label><input id="rt-trade" name="trade" type="text" required maxlength="60" placeholder="electrician"></div>
+        <div class="field"><label for="rt-town">Town or area</label><input id="rt-town" name="town" type="text" required maxlength="60" placeholder="Wrexham"></div>
+        <div class="field"><label for="rt-job">Job</label><input id="rt-job" name="job" type="text" required maxlength="80" placeholder="consumer unit replacement"></div>
+        <div class="field"><label for="rt-name">Customer first name <span class="note">(optional)</span></label><input id="rt-name" name="customer" type="text" maxlength="40" placeholder="Sam"></div>
+        <div class="actions"><button class="btn btn-primary" type="submit">Create example messages</button><button class="btn btn-ghost" type="reset">Clear</button></div>
       </form>
-      <div class="tool-result" data-review-result hidden aria-live="polite"></div>
+      <div class="tool-result" data-review-result hidden tabindex="-1" role="status" aria-live="polite"></div>
+      <p class="note">What you type stays on this device so you can come back to it. MapGraft does not receive it.</p>
       <noscript>
         <p>[Example] Hi, thanks again for having us out for the [job] in [town]. If you have a minute, an honest Google review helps other local customers: [your review link]. No problem if you would rather not.</p>
       </noscript>
@@ -197,6 +198,7 @@
       <div class="card"><h3><a href="/how-to-get-google-reviews-for-trades/">How to get Google reviews</a></h3><p>When to ask, what not to do, and how to reply.</p></div>
       <div class="card"><h3><a href="/gbp-health-check/">GBP health check</a></h3><p>See whether review asking and replies are in place.</p></div>
       <div class="card"><h3><a href="/local-seo-for-ev-solar-installers/">Local SEO for EV and solar</a></h3><p>Trade landing page for renewable installers.</p></div>
+      <div class="card"><h3><a href="/local-seo-tools/">All tools</a></h3><p>Find the other browser tools.</p></div>
       <div class="card"><h3><a href="/local-seo-guides/">All local SEO guides</a></h3><p>Hub for guides and tools.</p></div>
       <div class="card"><h3><a href="/signup.html">Sign up</a></h3><p>MapGraft plan sign-up uses the existing lead form.</p></div>
       <div class="card"><h3><a href="/contact.html">Contact</a></h3><p>Send an enquiry through Jobber.</p></div>
@@ -250,6 +252,7 @@
         <h2>Guides and tools</h2>
         <ul>
           <li><a href="/local-seo-guides/">All local SEO guides</a></li>
+          <li><a href="/local-seo-tools/">Tools</a></li>
           <li><a href="/local-seo-guides/#start">Start here</a></li>
           <li><a href="/gbp-health-check/">GBP health check</a></li>
           <li><a href="/how-to-get-google-reviews-for-trades/">Google reviews</a></li>

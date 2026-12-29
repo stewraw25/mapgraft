@@ -187,6 +187,8 @@ def main():
         errors.append("site.js: reply or description draft handlers missing")
     if "data-rank-log" not in site_js:
         errors.append("site.js: rank log handler missing")
+    if "localStorage" not in site_js or "data-download-result" not in site_js:
+        errors.append("site.js: local save or download missing")
     hub = (ROOT / "local-seo-guides/index.html").read_text()
     for href in [
         "/google-business-profile-categories-for-trades/",
@@ -220,9 +222,25 @@ def main():
         "/google-review-link-and-qr-code/",
         "/ai-search-for-local-trades/",
         "/christmas-new-year-google-business-profile/",
+        "/local-seo-tools/",
     ]:
         if href not in hub:
             errors.append(f"local-seo-guides missing {href}")
+    tools_hub = (ROOT / "local-seo-tools/index.html").read_text()
+    for href in [
+        "/gbp-health-check/",
+        "/gbp-category-picker/",
+        "/google-review-request-templates/",
+        "/gbp-post-drafts/",
+        "/gbp-service-list/",
+        "/gbp-review-reply-drafts/",
+        "/gbp-description-drafts/",
+        "/map-pack-rank-log/",
+    ]:
+        if href not in tools_hub:
+            errors.append(f"local-seo-tools missing {href}")
+    if "data-guide-search" not in hub or "data-guide-search" not in tools_hub:
+        errors.append("guide or tool search missing")
     home = (ROOT / "index.html").read_text()
     if "/gbp-category-picker/" not in home or "/bing-places-for-trades/" not in home:
         errors.append("index.html missing new guide or tool links")
@@ -244,6 +262,8 @@ def main():
         errors.append("index.html missing owners or review-link guide links")
     if "/ai-search-for-local-trades/" not in home or "/christmas-new-year-google-business-profile/" not in home:
         errors.append("index.html missing AI search or holiday guide links")
+    if "/local-seo-tools/" not in home:
+        errors.append("index.html missing tools hub link")
     if 'id="start"' not in hub or 'id="advanced"' not in hub:
         errors.append("local-seo-guides missing beginner-to-advanced path sections")
     health = (ROOT / "gbp-health-check/index.html").read_text()
@@ -299,6 +319,7 @@ def main():
         "/google-review-link-and-qr-code/",
         "/ai-search-for-local-trades/",
         "/christmas-new-year-google-business-profile/",
+        "/local-seo-tools/",
         "/contact.html",
         "/local-seo-for-electricians/",
         "/local-seo-for-roofers/",
@@ -337,6 +358,7 @@ def main():
         "google-review-link-and-qr-code",
         "ai-search-for-local-trades",
         "christmas-new-year-google-business-profile",
+        "local-seo-tools",
     ]:
         if slug not in llms:
             errors.append(f"llms.txt missing {slug}")
@@ -351,6 +373,7 @@ def main():
     # new pages schema types
     required_schema = {
         "local-seo-guides/index.html": ["CollectionPage", "FAQPage", "BreadcrumbList"],
+        "local-seo-tools/index.html": ["CollectionPage", "FAQPage", "BreadcrumbList"],
         "how-to-get-google-reviews-for-trades/index.html": ["FAQPage", "BreadcrumbList", "HowTo"],
         "google-business-profile-service-areas/index.html": ["FAQPage", "BreadcrumbList"],
         "nap-consistency-for-trades/index.html": ["FAQPage", "BreadcrumbList"],

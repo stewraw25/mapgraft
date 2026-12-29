@@ -341,6 +341,13 @@ details p{color:var(--text-2)}
 .tool-form legend{font-weight:700;padding:0 .25rem}
 .tool-form .check-row{margin-bottom:0}
 .tool-result{margin-top:1.1rem;padding:1rem;border:1px solid rgba(245,158,11,.35);border-radius:12px;background:var(--bg-2)}
+.tool-result:focus{outline:3px solid var(--gold);outline-offset:3px}
+.tool-actions{margin-top:.8rem}
+.guide-search{display:grid;gap:.4rem;margin-top:1.1rem;max-width:36rem}
+.guide-search label{font-weight:700}
+.guide-search input{width:100%;min-height:50px;background:var(--bg);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;padding:.65rem .85rem;font:inherit}
+.guide-search input:focus{border-color:var(--amber);outline:none;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.card[hidden]{display:none}
 .tool-result h3{margin-top:1rem}
 .tool-result textarea{width:100%;min-height:7.5rem;background:var(--bg);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;padding:.7rem .85rem;font:inherit}
 .tool-result ul{margin:.4rem 0 0;padding-left:1.2rem}
@@ -354,7 +361,20 @@ pre.tool-result code{font-size:.88rem;line-height:1.45}
   .actions .btn{width:100%}
   .page-head h1{font-size:clamp(1.9rem,1.3rem + 3vw,2.6rem)}
   .tool-form .actions{display:grid}
-  .site-footer a{overflow-wrap:anywhere}
-  .tool-form input[type=text],.tool-form select,.tool-result textarea{font-size:16px}
+  .site-footer a{overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px}
+  .tool-form input[type=text],.tool-form select,.tool-result textarea,.guide-search input{font-size:16px}
   .site-footer .footer-grid > div:nth-child(2) ul{gap:.45rem}
+}
+@media print{
+  body.printing-tool .site-header,
+  body.printing-tool .site-footer,
+  body.printing-tool .skip,
+  body.printing-tool .page-head,
+  body.printing-tool .tool-form,
+  body.printing-tool .check-form,
+  body.printing-tool .tool-actions,
+  body.printing-tool noscript,
+  body.printing-tool .form-note{display:none!important}
+  body.printing-tool .tool-result{border:0;background:#fff;color:#111}
+  body.printing-tool .tool-result textarea{color:#111;background:#fff;border:1px solid #999}
 }

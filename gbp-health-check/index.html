@@ -77,7 +77,7 @@
      "name": "Does the GBP health check log into Google?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. It is a checklist on this page. You tick what is already true on your own Google Business Profile. Answers stay in the browser and are not sent to MapGraft."
+      "text": "No. It is a checklist on this page. You tick what is already true on your own Google Business Profile. Ticks stay in this browser on this device and are not sent to MapGraft. Clear ticks removes them."
      }
     },
     {
@@ -110,8 +110,8 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Local SEO guides",
-     "item": "https://mapgraft.co.uk/local-seo-guides/"
+     "name": "Tools",
+     "item": "https://mapgraft.co.uk/local-seo-tools/"
     },
     {
      "@type": "ListItem",
@@ -135,7 +135,7 @@
       <a href="/">Home</a>
       <a href="/how-it-works.html">How it works</a>
       <a href="/pricing.html">Pricing</a>
-      <a href="/local-seo-guides/" aria-current="page">Guides</a>
+      <a href="/local-seo-guides/">Guides</a><a href="/local-seo-tools/" aria-current="page">Tools</a>
       <a href="/contact.html">Contact</a>
       <a href="/signup.html">Sign up</a>
       <a class="btn btn-primary btn-sm" href="/signup.html">Get started</a>
@@ -145,7 +145,7 @@
 <main id="main">
 <section class="page-head">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/local-seo-guides/">Local SEO guides</a> <span aria-hidden="true">›</span> <span aria-current="page">GBP health check</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/local-seo-tools/">Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">GBP health check</span></nav>
     <span class="kicker">Free tool · stays in your browser</span>
     <h1>Google Business Profile health check for trades</h1>
     <p>Tick what is already true on your profile. You get a count of completed basics and a list of gaps. This is not a ranking score, and nothing is sent to MapGraft.</p>
@@ -155,7 +155,7 @@
   <div class="wrap">
     <div class="tool-panel" data-health-check>
       <h2 id="tool-h">Tick the items that are already done</h2>
-      <p class="note">Work through this on your phone while Google Business Profile is open. Leave an item unticked if you are not sure.</p>
+      <p class="note">Work through this on your phone while Google Business Profile is open. Leave an item unticked if you are not sure. Ticks are saved on this device until you clear them.</p>
       <form class="check-form" data-health-form>
       <label class="check-row"><input type="checkbox" name="verified" value="1"> <span><strong>The profile is verified</strong><small>Unverified profiles do not appear properly in Maps. <a href="/google-business-profile-verification/">Read more</a></small></span></label>
       <label class="check-row"><input type="checkbox" name="category" value="1"> <span><strong>Primary category matches the main trade</strong><small>For example Electrician, Plumber or Roofing contractor. <a href="/google-business-profile-categories-for-trades/">Read more</a></small></span></label>
@@ -179,7 +179,7 @@
           <button class="btn btn-ghost" type="reset">Clear ticks</button>
         </div>
       </form>
-      <div class="tool-result" data-health-result hidden aria-live="polite"></div>
+      <div class="tool-result" data-health-result hidden tabindex="-1" role="status" aria-live="polite"></div>
       <noscript><p>This checklist needs JavaScript to count the ticks. You can still read every item and the linked guides.</p></noscript>
     </div>
   </div>
@@ -194,7 +194,7 @@
   <div class="wrap faq-wrap" style="max-width:860px">
     <span class="kicker">Questions tradespeople ask</span>
     <h2 id="faq-h">GBP health check: questions</h2>
-    <div class="qa"><h3>Does the GBP health check log into Google?</h3><p>No. It is a checklist on this page. You tick what is already true on your own Google Business Profile. Answers stay in the browser and are not sent to MapGraft.</p></div>
+    <div class="qa"><h3>Does the GBP health check log into Google?</h3><p>No. It is a checklist on this page. You tick what is already true on your own Google Business Profile. Ticks stay in this browser on this device and are not sent to MapGraft. Clear ticks removes them.</p></div>
     <div class="qa"><h3>Is the health check a ranking score?</h3><p>No. It counts how many checklist items you marked as done. It does not measure Map Pack position, calls or jobs, and it does not predict rankings.</p></div>
     <div class="qa"><h3>What should I do with the gaps?</h3><p>Each unticked item links to a MapGraft guide where that topic is explained. You can fix the gaps yourself, or sign up if you want MapGraft to look after the profile.</p></div>
   </div>
@@ -209,6 +209,7 @@
       <div class="card"><h3><a href="/nap-consistency-for-trades/">NAP consistency</a></h3><p>Name, address and phone checklist.</p></div>
       <div class="card"><h3><a href="/google-business-profile-categories-for-trades/">GBP categories</a></h3><p>Primary and secondary category guide.</p></div>
       <div class="card"><h3><a href="/gbp-category-picker/">Category picker</a></h3><p>Suggested categories for your trade.</p></div>
+      <div class="card"><h3><a href="/local-seo-tools/">All tools</a></h3><p>Find the other browser tools.</p></div>
       <div class="card"><h3><a href="/local-seo-guides/">All local SEO guides</a></h3><p>Hub for guides and tools.</p></div>
       <div class="card"><h3><a href="/contact.html">Contact</a></h3><p>Jobber request form and email.</p></div>
     </div>
@@ -261,6 +262,7 @@
         <h2>Guides and tools</h2>
         <ul>
           <li><a href="/local-seo-guides/">All local SEO guides</a></li>
+          <li><a href="/local-seo-tools/">Tools</a></li>
           <li><a href="/local-seo-guides/#start">Start here</a></li>
           <li><a href="/gbp-health-check/">GBP health check</a></li>
           <li><a href="/how-to-get-google-reviews-for-trades/">Google reviews</a></li>
