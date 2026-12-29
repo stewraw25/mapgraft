@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
+import html as htmllib
 import json
 import re
 import sys
@@ -34,6 +35,10 @@ class PageParser(HTMLParser):
         self.ids = set()
         self.skip = False
         self.main = False
+        self.og = {}
+        self.twitter = {}
+        self.crumbs = False
+        self.short_answer = False
 
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
@@ -47,6 +52,14 @@ class PageParser(HTMLParser):
             self.canonical = d.get("href", "")
         if tag == "meta" and d.get("name") == "description":
             self.description = d.get("content", "")
+        if tag == "meta" and d.get("property", "").startswith("og:"):
+            self.og[d["property"]] = d.get("content", "")
+        if tag == "meta" and d.get("name", "").startswith("twitter:"):
+            self.twitter[d["name"]] = d.get("content", "")
+        if tag == "nav" and "crumbs" in d.get("class", "").split():
+            self.crumbs = True
+        if tag == "p" and "short-answer" in d.get("class", "").split():
+            self.short_answer = True
         if tag == "script" and d.get("type") == "application/ld+json":
             self.in_ld = True
             self.ld_buf = []
@@ -132,9 +145,40 @@ def main():
             if parser.canonical in canons:
                 errors.append(f"{rel}: duplicate canonical {parser.canonical}")
             canons[parser.canonical] = rel
+            title = htmllib.unescape(parser.title.strip())
+            description = htmllib.unescape(parser.description.strip())
+            if not (20 <= len(title) <= 60):
+                errors.append(f"{rel}: title length {len(title)} is outside 20-60")
+            if not (70 <= len(description) <= 160):
+                errors.append(f"{rel}: description length {len(description)} is outside 70-160")
             if parser.title in titles:
                 errors.append(f"{rel}: duplicate title also on {titles[parser.title]}")
             titles[parser.title] = rel
+            if htmllib.unescape(parser.og.get("og:title", "")) != title:
+                errors.append(f"{rel}: og:title does not match the page title")
+            if htmllib.unescape(parser.og.get("og:description", "")) != description:
+                errors.append(f"{rel}: og:description does not match the meta description")
+            if parser.og.get("og:url") != parser.canonical:
+                errors.append(f"{rel}: og:url does not match the canonical URL")
+            if not parser.og.get("og:image"):
+                errors.append(f"{rel}: missing og:image")
+            if htmllib.unescape(parser.twitter.get("twitter:title", "")) != title:
+                errors.append(f"{rel}: twitter:title does not match the page title")
+            if htmllib.unescape(parser.twitter.get("twitter:description", "")) != description:
+                errors.append(f"{rel}: twitter:description does not match the meta description")
+            if parser.twitter.get("twitter:card") != "summary_large_image":
+                errors.append(f"{rel}: twitter card should be summary_large_image")
+            if rel != "index.html" and not parser.crumbs:
+                errors.append(f"{rel}: missing visible breadcrumbs")
+            if rel != "index.html" and "BreadcrumbList" not in text:
+                errors.append(f"{rel}: missing BreadcrumbList schema")
+            skip_short = {
+                "404.html",
+            }
+            if rel not in skip_short and not parser.short_answer:
+                errors.append(f"{rel}: missing short answer near the top")
+            if rel in ("privacy.html", "terms.html") and '"Service"' in text:
+                errors.append(f"{rel}: Service schema does not belong on this page")
             if not parser.jsonld:
                 errors.append(f"{rel}: missing JSON-LD")
             for blob in parser.jsonld:
@@ -432,6 +476,83 @@ def main():
         for pat in banned:
             if re.search(pat, text):
                 errors.append(f"{rel}: possible invented claim matching {pat}")
+
+    sitemap = (ROOT / "sitemap.xml").read_text()
+    llms = (ROOT / "llms.txt").read_text()
+    robots = (ROOT / "robots.txt").read_text()
+    if "Sitemap: https://mapgraft.co.uk/sitemap.xml" not in robots:
+        errors.append("robots.txt: missing sitemap URL")
+    for page in pages:
+        rel = str(page.relative_to(ROOT))
+        if rel == "404.html":
+            continue
+        if rel == "index.html":
+            canon = "https://mapgraft.co.uk/"
+        elif rel.endswith("/index.html"):
+            canon = "https://mapgraft.co.uk/" + rel[: -len("index.html")]
+        else:
+            canon = "https://mapgraft.co.uk/" + rel
+        if f"<loc>{canon}</loc>" not in sitemap:
+            errors.append(f"sitemap.xml: missing {canon}")
+        match = re.search(
+            rf"<loc>{re.escape(canon)}</loc>\s*<lastmod>(.*?)</lastmod>",
+            sitemap,
+        )
+        if not match:
+            errors.append(f"sitemap.xml: missing lastmod for {canon}")
+        elif match.group(1) != "2026-12-29":
+            errors.append(f"sitemap.xml: stale lastmod for {canon}: {match.group(1)}")
+        if canon not in llms:
+            errors.append(f"llms.txt: missing {canon}")
+        text = page.read_text()
+        body = re.sub(r"<script[\s\S]*?</script>", " ", text)
+        body = htmllib.unescape(re.sub(r"<[^>]+>", " ", body))
+        body = re.sub(r"\s+", " ", body)
+        for blob in re.findall(
+            r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>',
+            text,
+            re.S,
+        ):
+            try:
+                data = json.loads(blob)
+            except json.JSONDecodeError:
+                continue
+            stack = [data]
+            while stack:
+                node = stack.pop()
+                if isinstance(node, dict):
+                    types = node.get("@type")
+                    types = types if isinstance(types, list) else ([types] if types else [])
+                    if "HowTo" in types:
+                        for step in node.get("step") or []:
+                            name = step.get("name", "") if isinstance(step, dict) else ""
+                            if name and name not in body:
+                                errors.append(f"{rel}: HowTo step not on the page: {name}")
+                    if "FAQPage" in types:
+                        for question in node.get("mainEntity") or []:
+                            name = question.get("name", "") if isinstance(question, dict) else ""
+                            if name and name not in body:
+                                errors.append(f"{rel}: FAQ question not on the page: {name}")
+                    stack.extend(node.values())
+                elif isinstance(node, list):
+                    stack.extend(node)
+        if rel.endswith("/index.html") and any(
+            tool in rel
+            for tool in (
+                "gbp-health-check/",
+                "gbp-category-picker/",
+                "gbp-post-drafts/",
+                "gbp-service-list/",
+                "gbp-review-reply-drafts/",
+                "gbp-description-drafts/",
+                "google-review-request-templates/",
+                "map-pack-rank-log/",
+            )
+        ):
+            if '"WebApplication"' not in text:
+                errors.append(f"{rel}: tool page missing WebApplication schema")
+            if '"WebSite"' not in text:
+                errors.append(f"{rel}: tool page missing WebSite schema")
 
     print(f"Checked {len(pages)} HTML pages")
     if warnings:

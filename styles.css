@@ -230,6 +230,9 @@ details p{color:var(--text-2)}
 .page-head{background:linear-gradient(180deg,#10151c,var(--bg));border-bottom:1px solid var(--line);padding:clamp(2.2rem,5vw,3.4rem) 0}
 .page-head h1{margin-bottom:.5rem}
 .page-head p{max-width:44rem;font-size:1.12rem;margin:0;color:var(--text-2)}
+.page-head p.short-answer,.hero .short-answer{margin:.85rem 0 0;color:var(--text);font-size:1.05rem}
+.page-head p.short-answer + p,.hero .short-answer + .lead{margin-top:.7rem}
+.short-answer strong{color:var(--amber)}
 
 /* Sign-up wizard */
 .signup{background:var(--card);border:1px solid var(--line-strong);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
