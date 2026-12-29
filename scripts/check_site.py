@@ -216,6 +216,8 @@ def main():
         "/track-map-pack-rankings-honestly/",
         "/map-pack-rank-log/",
         "/google-business-profile-website-and-phone/",
+        "/google-business-profile-owners-and-managers/",
+        "/google-review-link-and-qr-code/",
     ]:
         if href not in hub:
             errors.append(f"local-seo-guides missing {href}")
@@ -236,6 +238,8 @@ def main():
         errors.append("index.html missing local-links or honest ranking links")
     if "/google-business-profile-website-and-phone/" not in home:
         errors.append("index.html missing website and phone guide link")
+    if "/google-business-profile-owners-and-managers/" not in home or "/google-review-link-and-qr-code/" not in home:
+        errors.append("index.html missing owners or review-link guide links")
     health = (ROOT / "gbp-health-check/index.html").read_text()
     if "/google-business-profile-categories-for-trades/" not in health:
         errors.append("gbp-health-check category link not updated")
@@ -285,6 +289,8 @@ def main():
         "/track-map-pack-rankings-honestly/",
         "/map-pack-rank-log/",
         "/google-business-profile-website-and-phone/",
+        "/google-business-profile-owners-and-managers/",
+        "/google-review-link-and-qr-code/",
         "/contact.html",
         "/local-seo-for-electricians/",
         "/local-seo-for-roofers/",
@@ -319,6 +325,8 @@ def main():
         "track-map-pack-rankings-honestly",
         "map-pack-rank-log",
         "google-business-profile-website-and-phone",
+        "google-business-profile-owners-and-managers",
+        "google-review-link-and-qr-code",
     ]:
         if slug not in llms:
             errors.append(f"llms.txt missing {slug}")
@@ -368,6 +376,8 @@ def main():
         "track-map-pack-rankings-honestly/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
         "map-pack-rank-log/index.html": ["FAQPage", "BreadcrumbList", "WebApplication"],
         "google-business-profile-website-and-phone/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-business-profile-owners-and-managers/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
+        "google-review-link-and-qr-code/index.html": ["FAQPage", "BreadcrumbList", "Article", "HowTo"],
     }
     for rel, types in required_schema.items():
         text = (ROOT / rel).read_text()
